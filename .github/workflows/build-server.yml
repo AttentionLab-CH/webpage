@@ -1,0 +1,45 @@
+name: Build for own server
+
+# Builds the site for the root of a domain (https://example.org/) and keeps the
+# result as a downloadable zip: open the workflow run under the Actions tab and
+# download "attentionlab-site" at the bottom of the page.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build site for the domain root
+        run: npm run build
+        env:
+          BASE_PATH: /
+
+      - name: Check that no GitHub Pages paths are left
+        run: |
+          if grep -rl "/webpage/" dist; then
+            echo "::error::Found /webpage/ paths in the server build"; exit 1
+          fi
+          echo "OK - files in the zip:"; find dist -maxdepth 2 | sort
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: attentionlab-site
+          path: dist
+          retention-days: 90
