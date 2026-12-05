@@ -8,10 +8,20 @@ const site = process.env.SITE_URL ?? (domain ? `https://${domain}` : 'https://at
 const base = process.env.BASE_PATH ?? (domain ? '/' : '/webpage');
 const prefix = base.replace(/\/+$/, '');
 
-const pairs = [
-  { de: '/', en: '/en/' },
+const sections = [
+  { de: '/veranstaltungen/', en: '/en/events/' },
   { de: '/ueber-uns/', en: '/en/about/' },
 ].map((pair) => ({ de: `${prefix}${pair.de}`, en: `${prefix}${pair.en}` }));
+const homes = { de: `${prefix}/`, en: `${prefix}/en/` };
+
+function localePair(path) {
+  for (const section of sections) {
+    if (path.startsWith(section.de)) return { de: path, en: section.en + path.slice(section.de.length) };
+    if (path.startsWith(section.en)) return { de: section.de + path.slice(section.en.length), en: path };
+  }
+  if (path === homes.de || path === homes.en) return homes;
+  return undefined;
+}
 
 export default defineConfig({
   site,
@@ -39,7 +49,7 @@ export default defineConfig({
       filter: (page) => !page.includes('/404'),
       serialize(item) {
         const path = new URL(item.url).pathname;
-        const pair = pairs.find((p) => p.de === path || p.en === path);
+        const pair = localePair(path);
         if (pair) {
           item.links = [
             { lang: 'de-CH', url: new URL(pair.de, site).href },

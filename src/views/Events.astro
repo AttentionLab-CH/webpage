@@ -1,0 +1,131 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Headline from '../components/Headline.astro';
+import EventCard from '../components/EventCard.astro';
+import { getSite } from '../lib/content';
+import { dateParts, getEvents } from '../lib/events';
+import type { Locale } from '../lib/i18n';
+import { settings } from '../lib/settings';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const site = await getSite(locale);
+const page = (await getCollection('eventsPages')).find((entry) => entry.id === `events-${locale}`)?.data;
+if (!page) throw new Error(`Content file "pages/events-${locale}.yml" is missing.`);
+const { upcoming, past } = await getEvents(locale);
+const [featured, ...rest] = upcoming;
+---
+
+<Base locale={locale} route="events" title={page.seo.title} description={page.seo.description}>
+  <section class="container" aria-labelledby="events-title">
+    <div class="events-intro">
+      <Headline title={page.hero.title} highlight={page.hero.highlight} class="h1" id="events-title" />
+      <p class="lead">{page.hero.lead}</p>
+    </div>
+  </section>
+
+  <section class="section container" aria-label={site.nav.events}>
+    {featured ? (
+      <div class="events-list">
+        <EventCard event={featured} locale={locale} labels={site.events} variant="feature" headingLevel="h2" />
+        {rest.length > 0 && (
+          <div class="events-grid">
+            {rest.map((event) => (
+              <EventCard event={event} locale={locale} labels={site.events} headingLevel="h2" />
+            ))}
+          </div>
+        )}
+      </div>
+    ) : (
+      <div class="events-empty stack-16">
+        <p class="lead">{page.empty}</p>
+        <p><a href={`mailto:${settings.contactEmail}`}>{settings.contactEmail}</a></p>
+      </div>
+    )}
+  </section>
+
+  {past.length > 0 && (
+    <section class="section container" aria-labelledby="past-title">
+      <h2 class="h2" id="past-title">{page.pastTitle}</h2>
+      <ul class="past-list">
+        {past.map((event) => (
+          <li>
+            <time datetime={event.date}>{dateParts(event.date, locale).full}</time>
+            <a href={event.href}>{event.title}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</Base>
+
+<style>
+  .events-intro {
+    display: grid;
+    gap: var(--space-24);
+    margin-block-start: var(--space-8);
+    padding: var(--block-pad);
+    border-radius: var(--radius-xl);
+    background: var(--color-sage-tint);
+  }
+
+  .events-intro :global(.h1) {
+    max-width: 14em;
+  }
+
+  .events-list {
+    display: grid;
+    gap: var(--space-24);
+  }
+
+  .events-grid {
+    display: grid;
+    gap: var(--space-24);
+  }
+
+  @media (min-width: 720px) {
+    .events-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .events-empty {
+    padding: var(--block-pad);
+    border-radius: var(--radius-xl);
+    background: var(--surface);
+  }
+
+  .past-list {
+    display: grid;
+    margin-block-start: var(--space-24);
+    border-block-start: 1px solid var(--color-sage);
+  }
+
+  .past-list li {
+    display: grid;
+    gap: var(--space-4) var(--space-24);
+    padding-block: var(--space-16);
+    border-block-end: 1px solid var(--color-sage);
+  }
+
+  .past-list time {
+    color: var(--text-secondary);
+    font-size: var(--type-small-size);
+  }
+
+  .past-list a {
+    color: var(--heading);
+    font-weight: 600;
+  }
+
+  @media (min-width: 720px) {
+    .past-list li {
+      grid-template-columns: 16em minmax(0, 1fr);
+      align-items: baseline;
+    }
+  }
+</style>

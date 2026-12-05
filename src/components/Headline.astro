@@ -10,16 +10,24 @@ interface Props {
 const { title, highlight = '', tag: Tag = 'h1', class: className, id } = Astro.props;
 const word = highlight.trim();
 const index = word ? title.indexOf(word) : -1;
+const rest = index >= 0 ? title.slice(index + word.length) : '';
+const punctuation = rest.match(/^[.,;:!?)»"']+/)?.[0] ?? '';
 const parts =
   index >= 0
-    ? { before: title.slice(0, index), word, after: title.slice(index + word.length) }
+    ? { before: title.slice(0, index), word, punctuation, after: rest.slice(punctuation.length) }
     : null;
 ---
 
 <Tag class={className} id={id}>
   {parts ? (
-    <Fragment>{parts.before}<span class="highlight">{parts.word}</span>{parts.after}</Fragment>
+    <Fragment>{parts.before}<span class="highlight-group"><span class="highlight">{parts.word}</span>{parts.punctuation}</span>{parts.after}</Fragment>
   ) : (
     title
   )}
 </Tag>
+
+<style>
+  .highlight-group {
+    white-space: nowrap;
+  }
+</style>

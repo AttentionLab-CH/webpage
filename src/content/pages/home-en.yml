@@ -22,6 +22,9 @@ areas:
 statement:
   title: People with attention challenges and those around them get support from digital tools they can trust.
   highlight: trust
+nextEvent:
+  title: Next event
+  link: All events
 focuswatch:
   title: FocusWatch, our first tool
   text: |-

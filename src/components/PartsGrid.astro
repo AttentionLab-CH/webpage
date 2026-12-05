@@ -5,22 +5,32 @@ import grid from '../assets/brand/parts-grid.svg';
 interface Props {
   label: string;
   variant?: 'cascade' | 'rows' | 'build' | 'shuffle' | 'puzzle';
+  then?: 'drift';
+  pauseLabel?: string;
+  playLabel?: string;
   start?: 'load' | 'view';
   cols?: 3 | 6;
   class?: string;
 }
 
-const { label, variant, start = 'view', cols = 3, class: className } = Astro.props;
+const { label, variant, then, pauseLabel, playLabel, start = 'view', cols = 3, class: className } = Astro.props;
 const ratio = cols === 6 ? 6 / 2 : 3 / 4;
+const toggle = Boolean(then && pauseLabel && playLabel);
 ---
 
 <div class:list={['parts-frame', className]} style={`--parts-ratio: ${ratio}`}>
   {variant ? (
-    <div class="parts-grid" data-al-parts={variant} data-cols={cols} data-start={start} data-seed="7" role="img" aria-label={label}>
+    <div class="parts-grid" data-al-parts={variant} data-then={then} data-cols={cols} data-start={start} data-seed="7" role="img" aria-label={label}>
       {cols === 3 && <Image src={grid} alt="" width={600} height={800} loading="eager" class="parts-fallback" />}
     </div>
   ) : (
     <Image src={grid} alt={label} width={600} height={800} class="parts-grid" />
+  )}
+  {toggle && (
+    <button class="parts-toggle" type="button" hidden aria-pressed="false" aria-label={pauseLabel} data-pause={pauseLabel} data-play={playLabel}>
+      <svg class="icon-pause" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5" /><rect x="14" y="5" width="4" height="14" rx="1.5" /></svg>
+      <svg class="icon-play" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" /></svg>
+    </button>
   )}
 </div>
 
@@ -44,5 +54,45 @@ const ratio = cols === 6 ? 6 / 2 : 3 / 4;
   .parts-grid :global(.parts-fallback) {
     width: 100%;
     max-width: none;
+  }
+
+  .parts-toggle {
+    position: absolute;
+    inset-inline-end: var(--space-16);
+    inset-block-end: var(--space-16);
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--color-paper);
+    color: var(--color-forest);
+    cursor: pointer;
+    box-shadow: 0 0 0 2px var(--color-forest);
+  }
+
+  .parts-toggle[hidden] {
+    display: none;
+  }
+
+  .parts-toggle svg {
+    fill: currentColor;
+  }
+
+  .parts-toggle .icon-play,
+  .parts-toggle.is-paused .icon-pause {
+    display: none;
+  }
+
+  .parts-toggle.is-paused .icon-play {
+    display: block;
+  }
+
+  .parts-toggle:focus-visible {
+    outline: 3px solid var(--color-forest);
+    outline-offset: 3px;
   }
 </style>

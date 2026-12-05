@@ -22,6 +22,9 @@ areas:
 statement:
   title: Menschen mit ADHS und ihr Umfeld bekommen Unterstützung durch digitale Hilfen, denen sie vertrauen können.
   highlight: vertrauen
+nextEvent:
+  title: Nächste Veranstaltung
+  link: Alle Veranstaltungen
 focuswatch:
   title: FocusWatch, unser erstes Werkzeug
   text: |-

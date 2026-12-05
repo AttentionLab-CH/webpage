@@ -9,11 +9,15 @@ interface Props {
   locale: Locale;
   route: RouteKey | null;
   site: Awaited<ReturnType<typeof getSite>>;
+  languageHref: string;
+  isSubpage?: boolean;
 }
 
-const { locale, route, site } = Astro.props;
+const { locale, route, site, languageHref, isSubpage = false } = Astro.props;
 const home = routes.home[locale];
 const about = routes.about[locale];
+const events = routes.events[locale];
+const current = (key: RouteKey) => (route === key ? (isSubpage ? 'true' : 'page') : undefined);
 ---
 
 <header class="site-header container">
@@ -22,10 +26,11 @@ const about = routes.about[locale];
   </a>
   <nav aria-label={site.nav.label}>
     <ul class="nav-list">
-      <li><a href={about} aria-current={route === 'about' ? 'page' : undefined}>{site.nav.about}</a></li>
+      <li><a href={about} aria-current={current('about')}>{site.nav.about}</a></li>
+      <li><a href={events} aria-current={current('events')}>{site.nav.events}</a></li>
       <li><a href={`${home}#${joinAnchor}`}>{site.nav.join}</a></li>
       <li>
-        <LanguageLink locale={locale} route={route} label={site.languageLink.label} />
+        <LanguageLink locale={locale} href={languageHref} label={site.languageLink.label} />
       </li>
     </ul>
   </nav>
@@ -57,7 +62,7 @@ const about = routes.about[locale];
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-8) var(--space-24);
+    gap: 0 var(--space-8);
     margin-inline-start: calc(-1 * var(--space-8));
   }
 
@@ -73,7 +78,7 @@ const about = routes.about[locale];
   }
 
   .nav-list :global(a:hover),
-  .nav-list :global(a[aria-current='page']) {
+  .nav-list :global(a[aria-current]) {
     text-decoration: underline;
     text-decoration-thickness: 0.12em;
     text-underline-offset: 0.3em;
@@ -85,6 +90,7 @@ const about = routes.about[locale];
     }
 
     .nav-list {
+      gap: var(--space-8) var(--space-24);
       margin-inline-start: 0;
     }
   }

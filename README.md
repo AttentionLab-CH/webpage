@@ -26,6 +26,8 @@ All visible text lives in `src/content/`:
 | --- | --- |
 | `pages/home-de.yml`, `pages/home-en.yml` | Home page, every section |
 | `pages/about-de.yml`, `pages/about-en.yml` | About page, every section |
+| `pages/events-de.yml`, `pages/events-en.yml` | Events overview page: title, intro, empty and past-events texts |
+| `events/*.yml` | One file per event, German and English in the same file. The file name is the web address (`/veranstaltungen/<file>/`, `/en/events/<file>/`) |
 | `team/*.yml` | One file per person: name, role DE and EN, photo, optional email, order |
 | `site/de.yml`, `site/en.yml` | Navigation, footer, 404 page |
 | `settings.json` | Contact email, domain, FocusWatch and LinkedIn links, Verein details |
@@ -44,7 +46,8 @@ One-time setup, done by someone with access to the GitHub repository:
 Editing:
 
 - **Seiten**: home and about page, one entry per language. Change the text and click **Save**.
-- **Team**: add a person with **Person hinzufügen**. Upload a square photo (at least 600 × 600 px). Without a photo the site shows the AttentionLab "a" on a colour tile.
+- **Veranstaltungen**: add an event with **Veranstaltung hinzufügen**. A new event starts as a draft; switch off **Entwurf** to publish it. Leave the date empty and the site shows "Datum folgt" / "Date to be announced". Without an image the site shows the "a" on a green tile. The next upcoming event appears on the home page automatically. Events whose date has passed move to "Vergangene Veranstaltungen"; the site rebuilds every night for this.
+- **Team**: add a person with **Person hinzufügen**. Upload a square photo (at least 800 × 800 px). Without a photo the site shows the AttentionLab "a" on a colour tile.
 - **Navigation und Fusszeile**: menu and footer words.
 - **Einstellungen**: contact email, domain, links.
 
@@ -56,7 +59,7 @@ If a save breaks the build (for example a missing required text), GitHub Pages k
 
 Edit the YAML files in any text editor, run `npm run build` to check, and commit. The build fails with a clear message if a required field is missing or an image path is wrong.
 
-Images go in `src/assets/` (`images/`, `team/`, `focuswatch/`) and are referenced with the full path, for example `/src/assets/team/elia-salerno.jpg`. Astro converts them to AVIF and WebP in several sizes.
+Images go in `src/assets/` (`images/`, `team/`, `events/`, `focuswatch/`) and are referenced with the full path, for example `/src/assets/team/elia-salerno.jpg`. Astro converts them to AVIF and WebP in several sizes.
 
 ## Deploy on GitHub Pages
 
@@ -94,7 +97,8 @@ The social preview images `public/og/og-de.png` and `og-en.png` (1200 × 630) ar
 
 ## Technical notes
 
-- Static output, no server code. The only JavaScript is `parts-grid.js` for the animated grid (home hero and about page). It shows the finished grid when reduced motion is turned on.
+- Static output, no server code. The only JavaScript is `parts-grid.js` for the animated grid (home hero and about page) and `hero-grid.js`, which keeps the home hero moving after its entrance with the calm `drift` loop. The loop has a pause button (WCAG 2.2.2) and stops while the grid is off screen. With reduced motion the grid stays still.
+- Events: "upcoming" is decided when the site is built (Swiss time). `.github/workflows/deploy.yml` therefore also runs every night.
 - Plain CSS with the brand tokens. No framework, no UI kit, no external requests (no Google Fonts, no analytics, no cookies).
 - Page transitions use the browser's built-in cross-document view transitions. Other motion is CSS only and turns off with reduced motion.
 - Sitemap: `/sitemap-index.xml`, with German and English versions linked to each other.

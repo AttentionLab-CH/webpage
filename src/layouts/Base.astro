@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { htmlLang, ogLocale, routes, type Locale, type RouteKey } from '../lib/i18n';
+import { htmlLang, ogLocale, otherLocale, routes, type Locale, type LocalePaths, type RouteKey } from '../lib/i18n';
 import { getSite } from '../lib/content';
 import { withBase } from '../lib/paths';
 import fontUrl from '../assets/fonts/lexend-latin.woff2?url';
@@ -14,19 +14,23 @@ interface Props {
   description: string;
   noindex?: boolean;
   partsGrid?: boolean;
+  paths?: LocalePaths;
 }
 
-const { locale, route, title, description, noindex = false, partsGrid = false } = Astro.props;
+const { locale, route, title, description, noindex = false, partsGrid = false, paths } = Astro.props;
 const site = await getSite(locale);
 const origin = Astro.site ?? new URL('https://attentionlab-ch.github.io');
-const canonical = route ? new URL(routes[route][locale], origin).href : undefined;
-const alternates = route
+const localePaths = paths ?? (route ? routes[route] : undefined);
+const canonical = localePaths ? new URL(localePaths[locale], origin).href : undefined;
+const alternates = localePaths
   ? [
-      { hreflang: 'de-CH', href: new URL(routes[route].de, origin).href },
-      { hreflang: 'en', href: new URL(routes[route].en, origin).href },
-      { hreflang: 'x-default', href: new URL(routes[route].de, origin).href },
+      { hreflang: 'de-CH', href: new URL(localePaths.de, origin).href },
+      { hreflang: 'en', href: new URL(localePaths.en, origin).href },
+      { hreflang: 'x-default', href: new URL(localePaths.de, origin).href },
     ]
   : [];
+const languageHref = (localePaths ?? routes.home)[otherLocale(locale)];
+const isSubpage = Boolean(paths);
 const ogImage = new URL(withBase(`/og/og-${locale}.png`), origin).href;
 ---
 
@@ -59,13 +63,14 @@ const ogImage = new URL(withBase(`/og/og-${locale}.png`), origin).href;
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     {partsGrid && <script is:inline src={withBase('/js/parts-grid.js')} defer></script>}
+    {partsGrid && <script is:inline src={withBase('/js/hero-grid.js')} defer></script>}
   </head>
   <body>
     <a class="skip-link button button--primary" href="#inhalt">{site.skipLink}</a>
-    <Header locale={locale} route={route} site={site} />
+    <Header locale={locale} route={route} site={site} languageHref={languageHref} isSubpage={isSubpage} />
     <main id="inhalt" tabindex="-1">
       <slot />
     </main>
-    <Footer locale={locale} route={route} site={site} />
+    <Footer locale={locale} site={site} languageHref={languageHref} />
   </body>
 </html>

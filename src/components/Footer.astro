@@ -2,17 +2,17 @@
 import { Image } from 'astro:assets';
 import logo from '../assets/brand/lockup-primary.svg';
 import LanguageLink from './LanguageLink.astro';
-import { routes, type Locale, type RouteKey } from '../lib/i18n';
+import { routes, type Locale } from '../lib/i18n';
 import { settings } from '../lib/settings';
 import type { getSite } from '../lib/content';
 
 interface Props {
   locale: Locale;
-  route: RouteKey | null;
   site: Awaited<ReturnType<typeof getSite>>;
+  languageHref: string;
 }
 
-const { locale, route, site } = Astro.props;
+const { locale, site, languageHref } = Astro.props;
 const { association } = settings;
 ---
 
@@ -29,12 +29,13 @@ const { association } = settings;
       <span class="visually-hidden">{site.footer.contact}: </span><a href={`mailto:${settings.contactEmail}`}>{settings.contactEmail}</a>
     </li>
     <li><a href={routes.about[locale]}>{site.nav.about}</a></li>
+    <li><a href={routes.events[locale]}>{site.nav.events}</a></li>
     <li><a href={settings.focuswatchUrl}>{site.footer.focuswatch}</a></li>
     {settings.linkedinUrl && (
       <li><a href={settings.linkedinUrl}>{site.footer.linkedin}</a></li>
     )}
     <li>
-      <LanguageLink locale={locale} route={route} label={site.languageLink.label} />
+      <LanguageLink locale={locale} href={languageHref} label={site.languageLink.label} />
     </li>
   </ul>
   <p class="small footer-license">

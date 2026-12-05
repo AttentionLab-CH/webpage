@@ -11,6 +11,12 @@ media:
   output: /src/assets/team
   extensions: [jpg, jpeg, png, webp, avif]
   rename: safe
+- name: events
+  label: Veranstaltungsbilder
+  input: src/assets/events
+  output: /src/assets/events
+  extensions: [jpg, jpeg, png, webp, avif]
+  rename: safe
 - name: focuswatch
   label: FocusWatch-Screenshots
   input: src/assets/focuswatch
@@ -70,6 +76,20 @@ components:
     fields:
     - {name: title, label: Satz, type: text, required: true}
     - {name: highlight, component: highlight}
+  home_nextEvent:
+    label: Nächste Veranstaltung
+    type: object
+    description: Zeigt automatisch die nächste Veranstaltung. Ohne kommende Veranstaltung wird der Abschnitt ausgeblendet.
+    fields:
+    - {name: title, label: Titel, type: string, required: true}
+    - {name: link, label: Link zu allen Veranstaltungen, type: string, required: true}
+  events_hero:
+    label: Einstieg
+    type: object
+    fields:
+    - {name: title, component: headline}
+    - {name: highlight, component: highlight}
+    - {name: lead, label: Einleitung, type: text, required: true}
   home_focuswatch:
     label: FocusWatch
     type: object
@@ -172,7 +192,33 @@ components:
     fields:
     - {name: label, label: Name der Navigation (für Screenreader), type: string, required: true}
     - {name: about, label: Link «Über uns», type: string, required: true}
+    - {name: events, label: Link «Veranstaltungen», type: string, required: true}
     - {name: join, label: Link «Mitmachen», type: string, required: true}
+  site_events:
+    label: Veranstaltungen (Beschriftungen)
+    type: object
+    fields:
+    - {name: dateTba, label: «Datum folgt» als ganzer Satz, type: string, required: true}
+    - {name: tbaLabel, label: Kleine Zeile auf der Datumskachel, type: string, required: true, description: 'Zum Beispiel «Datum».'}
+    - {name: tbaValue, label: Grosses Wort auf der Datumskachel, type: string, required: true, description: 'Zum Beispiel «folgt».'}
+    - {name: date, label: Wort «Datum», type: string, required: true}
+    - {name: time, label: Wort «Zeit», type: string, required: true}
+    - {name: place, label: Wort «Ort», type: string, required: true}
+    - {name: audience, label: Wort «Für wen», type: string, required: true}
+    - {name: cost, label: Wort «Kosten», type: string, required: true}
+    - {name: program, label: Wort «Ablauf», type: string, required: true}
+    - {name: details, label: Link «Mehr erfahren», type: string, required: true}
+    - {name: allEvents, label: Link «Alle Veranstaltungen», type: string, required: true}
+    - {name: register, label: Knopf «Anmelden», type: string, required: true}
+    - {name: registerInterest, label: Knopf «Interesse anmelden» (ohne Datum), type: string, required: true}
+    - {name: registerNote, label: Hinweis unter dem Knopf, type: string, required: true}
+    - {name: registerNoteTba, label: Hinweis unter dem Knopf (ohne Datum), type: string, required: true}
+  site_animation:
+    label: Animation
+    type: object
+    fields:
+    - {name: pause, label: Knopf «Animation anhalten» (für Screenreader), type: string, required: true}
+    - {name: play, label: Knopf «Animation abspielen» (für Screenreader), type: string, required: true}
   site_languageLink:
     label: Sprachwechsel
     type: object
@@ -212,6 +258,7 @@ content:
     - {name: hero, component: home_hero}
     - {name: areas, component: home_areas}
     - {name: statement, component: home_statement}
+    - {name: nextEvent, component: home_nextEvent}
     - {name: focuswatch, component: home_focuswatch}
     - {name: join, component: home_join}
   - name: home-en
@@ -241,6 +288,64 @@ content:
     format: yaml
     operations: {delete: false}
     fields: *id002
+  - name: events-de
+    label: Veranstaltungen (Deutsch)
+    type: file
+    path: src/content/pages/events-de.yml
+    format: yaml
+    operations: {delete: false}
+    fields: &id_events_page
+    - {name: seo, component: seo}
+    - {name: hero, component: events_hero}
+    - {name: pastTitle, label: Titel «Vergangene Veranstaltungen», type: string, required: true}
+    - {name: empty, label: Text, wenn nichts geplant ist, type: text, required: true}
+  - name: events-en
+    label: Veranstaltungen (Englisch)
+    type: file
+    path: src/content/pages/events-en.yml
+    format: yaml
+    operations: {delete: false}
+    fields: *id_events_page
+- name: events
+  label: Veranstaltungen
+  type: collection
+  path: src/content/events
+  format: yaml
+  filename: '{fields.titleDe}.yml'
+  create: {label: Veranstaltung hinzufügen}
+  view:
+    primary: titleDe
+    fields: [titleDe, date, draft]
+    sort: [date, titleDe]
+    default: {sort: date, order: desc}
+  fields:
+  - {name: draft, label: Entwurf, type: boolean, default: true, description: 'Eingeschaltet = noch nicht auf der Website sichtbar. Zum Veröffentlichen ausschalten.'}
+  - {name: titleDe, label: Titel (Deutsch), type: string, required: true}
+  - {name: titleEn, label: Titel (Englisch), type: string, required: true}
+  - {name: summaryDe, label: Kurzbeschreibung (Deutsch), type: text, required: true, description: 'Ein bis zwei Sätze. Erscheint auf der Karte und in Google.'}
+  - {name: summaryEn, label: Kurzbeschreibung (Englisch), type: text, required: true}
+  - {name: date, label: Datum, type: date, description: 'Leer lassen, solange das Datum noch nicht feststeht. Dann steht «Datum folgt».', options: {format: yyyy-MM-dd}}
+  - {name: startTime, label: Beginn, type: string, description: 'Optional, zum Beispiel 11:30.', pattern: {regex: '^$|^([01]?\d|2[0-3])[:.][0-5]\d$', message: 'Bitte als Stunden:Minuten, zum Beispiel 11:30.'}}
+  - {name: endTime, label: Ende, type: string, description: 'Optional, zum Beispiel 14:00.', pattern: {regex: '^$|^([01]?\d|2[0-3])[:.][0-5]\d$', message: 'Bitte als Stunden:Minuten, zum Beispiel 14:00.'}}
+  - {name: placeDe, label: Ort (Deutsch), type: string, required: true, description: 'Zum Beispiel «Winterthur» oder «Kanton Zürich, genauer Ort folgt».'}
+  - {name: placeEn, label: Ort (Englisch), type: string, required: true}
+  - {name: address, label: Adresse, type: string, description: 'Optional. Strasse und Ort.'}
+  - {name: audienceDe, label: Für wen (Deutsch), type: string}
+  - {name: audienceEn, label: Für wen (Englisch), type: string}
+  - {name: costDe, label: Kosten (Deutsch), type: string, description: 'Zum Beispiel «Kostenlos».'}
+  - {name: costEn, label: Kosten (Englisch), type: string}
+  - {name: descriptionDe, label: Beschreibung (Deutsch), type: text, required: true, description: 'Absätze mit einer Leerzeile trennen.'}
+  - {name: descriptionEn, label: Beschreibung (Englisch), type: text, required: true}
+  - {name: programDe, label: Ablauf (Deutsch), type: string, list: true, description: 'Optional. Ein Punkt pro Zeile.'}
+  - {name: programEn, label: Ablauf (Englisch), type: string, list: true}
+  - {name: registrationUrl, label: Anmeldelink, type: string, description: 'Optional, zum Beispiel ein Formular. Leer lassen, dann meldet man sich per E-Mail an die Kontaktadresse an.'}
+  - name: image
+    label: Bild
+    type: image
+    description: 'Optional. Querformat, mindestens 1600 × 900 Pixel. Ohne Bild erscheint das a auf grüner Fläche.'
+    options: {media: events}
+  - {name: imageAltDe, label: Bildbeschreibung (Deutsch), type: string, description: 'Was ist auf dem Bild zu sehen? Leer lassen, wenn es nur Dekoration ist.'}
+  - {name: imageAltEn, label: Bildbeschreibung (Englisch), type: string}
 - name: team
   label: Team
   type: collection
@@ -283,6 +388,8 @@ content:
     - {name: skipLink, component: site_skipLink}
     - {name: logoLabel, component: site_logoLabel}
     - {name: nav, component: site_nav}
+    - {name: events, component: site_events}
+    - {name: animation, component: site_animation}
     - {name: languageLink, component: site_languageLink}
     - {name: footer, component: site_footer}
     - {name: notFound, component: site_notFound}

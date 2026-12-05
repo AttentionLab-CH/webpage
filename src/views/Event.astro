@@ -1,0 +1,225 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import EventDate from '../components/EventDate.astro';
+import { getSite } from '../lib/content';
+import { dateParts, timeRange, type EventView } from '../lib/events';
+import { routes, type Locale } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+  event: EventView;
+}
+
+const { locale, event } = Astro.props;
+const site = await getSite(locale);
+const labels = site.events;
+const time = timeRange(event, locale);
+const tba = !event.date;
+const facts = [
+  { label: labels.date, value: event.date ? dateParts(event.date, locale).full : labels.dateTba },
+  { label: labels.time, value: time },
+  { label: labels.place, value: [event.place, event.address].filter(Boolean).join(', ') },
+  { label: labels.audience, value: event.audience },
+  { label: labels.cost, value: event.cost },
+].filter((fact) => fact.value);
+---
+
+<Base locale={locale} route="events" paths={event.paths} title={`${event.title} · AttentionLab`} description={event.summary}>
+  <article>
+    <div class="container">
+      <p class="back">
+        <a href={routes.events[locale]}>{labels.allEvents}</a>
+      </p>
+      <header class="event-hero on-dark">
+        <div class="event-hero-text stack">
+          <h1 class="h1">{event.title}</h1>
+          <p class="lead">{event.summary}</p>
+        </div>
+        <EventDate date={event.date} locale={locale} tbaLabel={labels.tbaLabel} tbaValue={labels.tbaValue} size="lg" class="event-hero-date" />
+      </header>
+    </div>
+
+    {event.image && (
+      <div class="container">
+        <Picture
+          src={event.image}
+          alt={event.imageAlt}
+          formats={['avif', 'webp']}
+          fallbackFormat="webp"
+          widths={[640, 960, 1280, 1600]}
+          sizes="(min-width: 1296px) 1200px, 100vw"
+          class="event-image"
+        />
+      </div>
+    )}
+
+    <div class="section container event-content">
+      <div class="event-main stack">
+        {event.description.map((text) => <p class="measure">{text}</p>)}
+        {event.program.length > 0 && (
+          <section class="event-program" aria-labelledby="program-title">
+            <h2 class="h3" id="program-title">{labels.program}</h2>
+            <ol>
+              {event.program.map((item) => <li>{item}</li>)}
+            </ol>
+          </section>
+        )}
+      </div>
+      <aside class="event-facts" aria-label={event.title}>
+        <dl>
+          {facts.map((fact) => (
+            <div>
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <p>
+          <a class="button button--primary" href={event.registrationHref}>{tba ? labels.registerInterest : labels.register}</a>
+        </p>
+        <p class="small">{tba ? labels.registerNoteTba : labels.registerNote}</p>
+      </aside>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .back {
+    margin-block: var(--space-8) var(--space-16);
+  }
+
+  .back a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-8);
+    min-height: 44px;
+    color: var(--heading);
+    font-weight: 600;
+  }
+
+  .back a::before {
+    content: '';
+    width: 0.55em;
+    height: 0.55em;
+    border-inline-start: 2px solid currentColor;
+    border-block-end: 2px solid currentColor;
+    transform: rotate(45deg);
+  }
+
+  .event-hero {
+    display: grid;
+    gap: var(--space-32);
+    padding: var(--block-pad);
+    border-radius: var(--radius-xl);
+    background: var(--block-dark);
+  }
+
+  .event-hero-text .lead {
+    color: var(--text-on-dark);
+  }
+
+  .event-hero :global(.event-hero-date) {
+    justify-self: start;
+    transform: rotate(-3deg);
+  }
+
+  @media (min-width: 900px) {
+    .event-hero {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--space-48);
+    }
+
+    .event-hero :global(.event-hero-date) {
+      justify-self: end;
+    }
+  }
+
+  .container :global(.event-image) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    margin-block-start: var(--space-16);
+    border-radius: var(--radius-xl);
+  }
+
+  .event-content {
+    display: grid;
+    gap: var(--space-48);
+  }
+
+  .event-program {
+    margin-block-start: var(--space-48);
+    padding: var(--space-32);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+  }
+
+  .event-program ol {
+    display: grid;
+    gap: var(--space-12);
+    margin-block-start: var(--space-16);
+    counter-reset: step;
+  }
+
+  .event-program li {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-16);
+    counter-increment: step;
+  }
+
+  .event-program li::before {
+    content: counter(step);
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-pill);
+    background: var(--color-lime);
+    color: var(--color-forest);
+    font-weight: 700;
+  }
+
+  .event-facts {
+    align-self: start;
+    display: grid;
+    gap: var(--space-24);
+    padding: var(--space-32);
+    border-radius: var(--radius-lg);
+    background: var(--color-sage-tint);
+  }
+
+  .event-facts dl {
+    display: grid;
+    gap: var(--space-16);
+  }
+
+  .event-facts dt {
+    color: var(--text-secondary);
+    font-size: var(--type-small-size);
+    font-weight: 500;
+  }
+
+  .event-facts dd {
+    margin: 0;
+    color: var(--heading);
+    font-weight: 600;
+  }
+
+  @media (min-width: 900px) {
+    .event-content {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+      gap: var(--space-64);
+    }
+
+    .event-facts {
+      position: sticky;
+      inset-block-start: var(--space-24);
+    }
+  }
+</style>

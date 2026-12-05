@@ -3,7 +3,27 @@ logoLabel: AttentionLab, go to home page
 nav:
   label: Main navigation
   about: About
+  events: Events
   join: Join us
+events:
+  dateTba: Date to be announced
+  tbaLabel: Date
+  tbaValue: TBA
+  date: Date
+  time: Time
+  place: Place
+  audience: Who it is for
+  cost: Cost
+  program: Programme
+  details: Read more
+  allEvents: All events
+  register: Sign up
+  registerInterest: Register interest
+  registerNote: You sign up by email.
+  registerNoteTba: We will get back to you as soon as the date and place are set.
+animation:
+  pause: Pause animation
+  play: Play animation
 languageLink:
   label: Deutsch
 footer:

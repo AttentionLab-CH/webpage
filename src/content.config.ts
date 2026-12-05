@@ -31,6 +31,10 @@ const home = z.object({
     title: text,
     highlight: optionalText,
   }),
+  nextEvent: z.object({
+    title: text,
+    link: text,
+  }),
   focuswatch: z.object({
     title: text,
     text,
@@ -71,6 +75,63 @@ const about = z.object({
   }),
 });
 
+const eventsPage = z.object({
+  seo,
+  hero: headline,
+  pastTitle: text,
+  empty: text,
+});
+
+const isoDate = z.preprocess(
+  (value) => {
+    if (value instanceof Date) return value.toISOString().slice(0, 10);
+    if (value === null || value === undefined) return '';
+    return String(value).trim();
+  },
+  z.union([z.literal(''), z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Datum im Format JJJJ-MM-TT')]),
+);
+
+const clock = z.preprocess(
+  (value) => (value === null || value === undefined ? '' : String(value).trim().replace('.', ':')),
+  z.union([z.literal(''), z.string().regex(/^\d{1,2}:\d{2}$/, 'Uhrzeit im Format HH:MM')]),
+);
+
+const textList = z.preprocess((value) => (value === null || value === undefined ? [] : value), z.array(text));
+
+const events = defineCollection({
+  loader: glob({ pattern: '*.yml', base: './src/content/events' }),
+  schema: z.object({
+    draft: z.boolean().optional().default(false),
+    titleDe: text,
+    titleEn: text,
+    summaryDe: text,
+    summaryEn: text,
+    date: isoDate,
+    startTime: clock,
+    endTime: clock,
+    placeDe: text,
+    placeEn: text,
+    address: optionalText,
+    audienceDe: optionalText,
+    audienceEn: optionalText,
+    costDe: optionalText,
+    costEn: optionalText,
+    descriptionDe: text,
+    descriptionEn: text,
+    programDe: textList,
+    programEn: textList,
+    registrationUrl: z.union([z.literal(''), z.url()]).optional().default(''),
+    image: optionalText,
+    imageAltDe: optionalText,
+    imageAltEn: optionalText,
+  }),
+});
+
+const eventsPages = defineCollection({
+  loader: glob({ pattern: 'events-*.yml', base: './src/content/pages' }),
+  schema: eventsPage,
+});
+
 const homePages = defineCollection({
   loader: glob({ pattern: 'home-*.yml', base: './src/content/pages' }),
   schema: home,
@@ -86,8 +147,26 @@ const site = defineCollection({
   schema: z.object({
     skipLink: text,
     logoLabel: text,
-    nav: z.object({ label: text, about: text, join: text }),
+    nav: z.object({ label: text, about: text, events: text, join: text }),
+    events: z.object({
+      dateTba: text,
+      tbaLabel: text,
+      tbaValue: text,
+      date: text,
+      time: text,
+      place: text,
+      audience: text,
+      cost: text,
+      program: text,
+      details: text,
+      allEvents: text,
+      register: text,
+      registerInterest: text,
+      registerNote: text,
+      registerNoteTba: text,
+    }),
     languageLink: z.object({ label: text }),
+    animation: z.object({ pause: text, play: text }),
     footer: z.object({
       label: text,
       nonProfit: text,
@@ -112,4 +191,4 @@ const team = defineCollection({
   }),
 });
 
-export const collections = { homePages, aboutPages, site, team };
+export const collections = { homePages, aboutPages, eventsPages, events, site, team };

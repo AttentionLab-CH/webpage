@@ -3,7 +3,27 @@ logoLabel: AttentionLab, zur Startseite
 nav:
   label: Hauptnavigation
   about: Über uns
+  events: Veranstaltungen
   join: Mitmachen
+events:
+  dateTba: Datum folgt
+  tbaLabel: Datum
+  tbaValue: folgt
+  date: Datum
+  time: Zeit
+  place: Ort
+  audience: Für wen
+  cost: Kosten
+  program: Ablauf
+  details: Mehr erfahren
+  allEvents: Alle Veranstaltungen
+  register: Anmelden
+  registerInterest: Interesse anmelden
+  registerNote: Die Anmeldung läuft per E-Mail.
+  registerNoteTba: Wir melden uns, sobald Datum und Ort feststehen.
+animation:
+  pause: Animation anhalten
+  play: Animation abspielen
 languageLink:
   label: English
 footer:

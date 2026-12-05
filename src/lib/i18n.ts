@@ -10,9 +10,16 @@ export const ogLocale: Record<Locale, string> = { de: 'de_CH', en: 'en_GB' };
 export const routes = {
   home: { de: withBase('/'), en: withBase('/en/') },
   about: { de: withBase('/ueber-uns/'), en: withBase('/en/about/') },
+  events: { de: withBase('/veranstaltungen/'), en: withBase('/en/events/') },
 } as const;
 
 export type RouteKey = keyof typeof routes;
+
+export type LocalePaths = Record<Locale, string>;
+
+export function eventPaths(slug: string): LocalePaths {
+  return { de: `${routes.events.de}${slug}/`, en: `${routes.events.en}${slug}/` };
+}
 
 export const joinAnchor = 'mitmachen';
 

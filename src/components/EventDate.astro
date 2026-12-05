@@ -1,0 +1,86 @@
+---
+import { dateParts } from '../lib/events';
+import type { Locale } from '../lib/i18n';
+
+interface Props {
+  date: string;
+  locale: Locale;
+  tbaLabel: string;
+  tbaValue: string;
+  size?: 'md' | 'lg';
+  class?: string;
+}
+
+const { date, locale, tbaLabel, tbaValue, size = 'md', class: className } = Astro.props;
+const parts = date ? dateParts(date, locale) : undefined;
+---
+
+{parts ? (
+  <time class:list={['event-date', `event-date--${size}`, className]} datetime={date}>
+    <span class="event-date-top">{parts.weekday}</span>
+    <span class="event-date-main">{parts.day}</span>
+    <span class="event-date-bottom">{parts.month} {parts.year}</span>
+  </time>
+) : (
+  <p class:list={['event-date', 'event-date--tba', `event-date--${size}`, className]}>
+    <span class="event-date-top">{tbaLabel}</span>
+    <span class="event-date-main event-date-main--word">{tbaValue}</span>
+  </p>
+)}
+
+<style>
+  .event-date {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: var(--space-4);
+    min-width: 128px;
+    padding: var(--space-16) var(--space-24) var(--space-16) var(--space-16);
+    border-radius: var(--radius-md);
+    background: var(--color-lime);
+    color: var(--color-forest);
+    line-height: 1.1;
+  }
+
+  .event-date--tba {
+    background: var(--color-sun);
+  }
+
+  .event-date-top,
+  .event-date-bottom {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .event-date-main {
+    font-size: 56px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+  }
+
+  .event-date-main--word {
+    font-size: 40px;
+    letter-spacing: -0.03em;
+  }
+
+  .event-date--lg {
+    min-width: 176px;
+    padding: var(--space-24) var(--space-32) var(--space-24) var(--space-24);
+    border-radius: var(--radius-lg);
+  }
+
+  .event-date--lg .event-date-top,
+  .event-date--lg .event-date-bottom {
+    font-size: 17px;
+  }
+
+  .event-date--lg .event-date-main {
+    font-size: 88px;
+  }
+
+  .event-date--lg .event-date-main--word {
+    font-size: 56px;
+  }
+</style>
