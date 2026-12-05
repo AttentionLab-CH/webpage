@@ -45,8 +45,16 @@
       toggle.addEventListener('click', function () {
         setOpen(!root.classList.contains('menu-open'), true);
       });
+      /* Only close for links on this page (like #mitmachen on the home page).
+         Links to another page leave the menu open until the new page replaces it,
+         so the old page never flashes up in between. */
       menu.addEventListener('click', function (event) {
-        if (event.target.closest('a')) setOpen(false, false);
+        var link = event.target.closest('a');
+        if (link && link.hash && link.pathname === window.location.pathname) setOpen(false, false);
+      });
+      /* Back button can restore this page from cache with the menu still open */
+      window.addEventListener('pageshow', function (event) {
+        if (event.persisted && root.classList.contains('menu-open')) setOpen(false, false);
       });
       document.addEventListener('keydown', function (event) {
         if (event.key === 'Escape' && root.classList.contains('menu-open')) setOpen(false, true);
