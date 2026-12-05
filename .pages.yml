@@ -303,7 +303,7 @@ content:
   - name: domain
     label: Domain
     type: string
-    description: 'Eigene Domain ohne https://, zum Beispiel attentionlab.ch. Erst eintragen, wenn die Domain auf GitHub Pages zeigt. Leer lassen, solange die Website unter attentionlab-ch.github.io/webpage läuft.'
+    description: 'Eigene Domain ohne https://, zum Beispiel attentionlab.care. Leer lassen, dann läuft die Website unter attentionlab-ch.github.io/webpage.'
   - {name: contactEmail, label: Kontakt-E-Mail, type: string, required: true}
   - {name: focuswatchUrl, label: Adresse der FocusWatch-Website, type: string, required: true}
   - {name: linkedinUrl, label: LinkedIn-Adresse, type: string, description: 'Optional. Leer lassen, dann erscheint kein LinkedIn-Link.'}

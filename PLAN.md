@@ -61,7 +61,7 @@ The language switch is a plain link to the same page in the other language. No J
 
 ## Placeholders to confirm
 
-- Domain: `attentionlab.ch` (placeholder in `settings.json`).
+- Domain: `attentionlab.care` (registered at GoDaddy, served by GitHub Pages).
 - Contact email: `info@attentionlab.ch` (placeholder, does not exist yet as far as I know).
 - German hero headline and all German copy not taken from an existing German source.
 - Team roles: taken from the foundation plan of 19.11.2026, which calls them a proposal.
