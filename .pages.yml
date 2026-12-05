@@ -362,6 +362,7 @@ content:
   - {name: name, label: Name, type: string, required: true}
   - {name: roleDe, label: Rolle (Deutsch), type: string, required: true}
   - {name: roleEn, label: Rolle (Englisch), type: string, required: true}
+  - {name: linkedin, label: LinkedIn-Adresse, type: string, description: 'Optional. Ganze Adresse mit https://.'}
   - name: photo
     label: Foto
     type: image

@@ -28,7 +28,7 @@ All visible text lives in `src/content/`:
 | `pages/about-de.yml`, `pages/about-en.yml` | About page, every section |
 | `pages/events-de.yml`, `pages/events-en.yml` | Events overview page: title, intro, empty and past-events texts |
 | `events/*.yml` | One file per event, German and English in the same file. The file name is the web address (`/veranstaltungen/<file>/`, `/en/events/<file>/`) |
-| `team/*.yml` | One file per person: name, role DE and EN, photo, optional email, order |
+| `team/*.yml` | One file per person: name, role DE and EN, optional LinkedIn link, photo, optional email, order |
 | `site/de.yml`, `site/en.yml` | Navigation, footer, 404 page |
 | `settings.json` | Contact email, domain, FocusWatch and LinkedIn links, Verein details |
 

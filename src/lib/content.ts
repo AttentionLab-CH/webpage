@@ -40,6 +40,7 @@ export async function getTeam(locale: Locale) {
     .map(({ data }) => ({
       name: data.name,
       role: locale === 'de' ? data.roleDe : data.roleEn,
+      linkedin: data.linkedin,
       email: data.email,
       order: data.order,
       photo: data.photo ? resolveImage(data.photo) : undefined,

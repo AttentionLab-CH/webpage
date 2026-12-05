@@ -185,6 +185,7 @@ const team = defineCollection({
     name: text,
     roleDe: text,
     roleEn: text,
+    linkedin: z.union([z.literal(''), z.url()]).optional().default(''),
     photo: optionalText,
     email: z.union([z.literal(''), z.email()]).optional().default(''),
     order: z.number().int().optional().default(99),

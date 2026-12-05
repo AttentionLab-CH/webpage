@@ -107,6 +107,11 @@ const tiles = [
             <div class="member-text">
               <h3 class="member-name">{member.name}</h3>
               <p class="member-role">{member.role}</p>
+              {member.linkedin && (
+                <p class="member-link">
+                  <a href={member.linkedin}>LinkedIn<span class="visually-hidden">: {member.name}</span></a>
+                </p>
+              )}
               {member.email && (
                 <p class="member-email">
                   <a href={`mailto:${member.email}`}>{member.email}</a>
@@ -376,11 +381,13 @@ const tiles = [
     line-height: 1.5;
   }
 
-  .member-email {
+  .member-email,
+  .member-link {
     font-size: var(--type-small-size);
   }
 
-  .member-email a {
+  .member-email a,
+  .member-link a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
