@@ -1,6 +1,6 @@
 # AttentionLab website
 
-The public website of Verein AttentionLab. Two pages, German and English, built with [Astro](https://astro.build) as a fully static site. Content is edited with [Pages CMS](https://pagescms.org) and stored as YAML and JSON in this repository. Hosting: Cloudflare Pages.
+The public website of Verein AttentionLab. Two pages, German and English, built with [Astro](https://astro.build) as a fully static site. Content is edited with [Pages CMS](https://pagescms.org) and stored as YAML and JSON in this repository. Hosting: GitHub Pages, at https://attentionlab-ch.github.io/webpage/ until a custom domain is set.
 
 | Page | German | English |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ All visible text lives in `src/content/`:
 
 ### With Pages CMS (no technical knowledge needed)
 
-Pages CMS is a free web app that edits this repository. Every save is a commit to `main`, and Cloudflare Pages publishes it within a minute or two.
+Pages CMS is a free web app that edits this repository. Every save is a commit to `main`, and GitHub Pages publishes it within a minute or two.
 
 One-time setup, done by someone with access to the GitHub repository:
 
@@ -50,7 +50,7 @@ Editing:
 
 Rules the editor shows as help text: one highlighted word per headline (it must appear in the headline exactly as written), short sentences, Swiss spelling, du on the website. Images need a description for screen readers.
 
-If a save breaks the build (for example a missing required text), Cloudflare keeps the last working version online and shows the error in the deployment log.
+If a save breaks the build (for example a missing required text), GitHub Pages keeps the last working version online and the error shows in the repository's **Actions** tab.
 
 ### By hand
 
@@ -58,16 +58,23 @@ Edit the YAML files in any text editor, run `npm run build` to check, and commit
 
 Images go in `src/assets/` (`images/`, `team/`, `focuswatch/`) and are referenced with the full path, for example `/src/assets/team/elia-salerno.jpg`. Astro converts them to AVIF and WebP in several sizes.
 
-## Deploy on Cloudflare Pages
+## Deploy on GitHub Pages
 
-1. In the Cloudflare dashboard, create a Pages project and connect the GitHub repository.
-2. Build settings: framework preset **Astro**, build command `npm run build`, output directory `dist`. The Node version comes from `.nvmrc` (24). Astro 7 needs at least 22.23.
-3. Production branch: `main`. Every other branch and pull request gets its own preview URL.
-4. Add the custom domain under **Custom domains**. Then set the same domain in `src/content/settings.json` (field `domain`), so canonical URLs, the sitemap and social previews use it.
+`.github/workflows/deploy.yml` builds the site and publishes it on every push to `main` (and by hand from the **Actions** tab). In the repository settings under **Pages**, the source is **GitHub Actions**. The Node version comes from `.nvmrc` (24). Astro 7 needs at least 22.23.
 
-`public/_headers` sets security headers and caching. `public/_redirects` sends common wrong URLs (for example `/about` or `/en/ueber-uns`) to the right page. The 404 page is built from `src/pages/404.astro`.
+Without a custom domain the site lives at `https://attentionlab-ch.github.io/webpage/`, so every path gets the `/webpage` prefix. Links in the code use `withBase()` from `src/lib/paths.ts` for this; images and CSS get it from Astro.
 
-Nothing is deployed from this repository automatically until the Cloudflare project is connected.
+### Custom domain
+
+1. Point the domain to GitHub Pages at your DNS provider (`A` or `ALIAS` records for the apex domain, or a `CNAME` to `attentionlab-ch.github.io` for a subdomain), see GitHub's guide on custom domains.
+2. In the repository settings under **Pages**, enter the domain and turn on **Enforce HTTPS**.
+3. Set the same domain in `src/content/settings.json` (field `domain`, also in Pages CMS under Einstellungen). The build then drops the `/webpage` prefix and uses the domain for canonical URLs, the sitemap and social previews.
+
+To test another address, the build also reads `SITE_URL` and `BASE_PATH` from the environment.
+
+### What GitHub Pages cannot do
+
+GitHub Pages does not support custom HTTP headers or server redirects. The security policy is set with a `<meta>` tag in `src/layouts/Base.astro`. Old or wrong URLs (`/about`, `/de`, `/de/ueber-uns`, `/en/ueber-uns`) are small redirect pages set under `redirects` in `astro.config.mjs`. The 404 page is built from `src/pages/404.astro`.
 
 ## Brand assets
 
@@ -76,7 +83,7 @@ Everything comes from the AttentionLab brand folder (`Nextcloud/Projects/Attenti
 | In this repo | Source |
 | --- | --- |
 | `src/styles/tokens.css` | `design/tokens.css`, unchanged |
-| `public/fonts/lexend-latin.woff2` | `design/fonts/Lexend-VariableFont_wght.ttf`, subset to Latin and converted to WOFF2 with fonttools |
+| `src/assets/fonts/lexend-latin.woff2` | `design/fonts/Lexend-VariableFont_wght.ttf`, subset to Latin and converted to WOFF2 with fonttools |
 | `src/assets/brand/lockup-*.svg`, `mark-*.svg` | `design/logo/` |
 | `src/assets/brand/icon-large-lime.svg`, `parts-grid.svg`, `shape-*.svg`, `part-*.svg` | `design/graphics/` and `design/graphics/parts/` |
 | `public/js/parts-grid.js` | `design/graphics/animation/parts-grid.js`, unchanged |

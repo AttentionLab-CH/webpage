@@ -1,11 +1,11 @@
 # AttentionLab website: plan
 
-Static Astro site, two pages, German (default) and English. Content lives as YAML and JSON in the repo and is edited with Pages CMS. Hosted on Cloudflare Pages.
+Static Astro site, two pages, German (default) and English. Content lives as YAML and JSON in the repo and is edited with Pages CMS. Hosted on GitHub Pages.
 
 ## Decisions taken during the build
 
 - **CMS: Pages CMS instead of Keystatic.** Elia asked for the git-based CMS that is easiest for non-technical editors and most stable. Pages CMS edits the repo through a hosted web app. Editors are invited by email and need no GitHub account. The site itself carries only a `.pages.yml` config, so it stays fully static with no server routes, no admin bundle and no auth service to run. If Pages CMS ever goes away, the content is still plain YAML and JSON. Keystatic would need GitHub accounts or a paid Keystatic Cloud plan for every editor, plus a server adapter for the admin routes.
-- **Hosting: Cloudflare Pages instead of Netlify** (Elia's call). `public/_headers` and `public/_redirects` replace `netlify.toml`.
+- **Hosting: GitHub Pages** (Elia's call, after first choosing Cloudflare Pages). Deployed by a GitHub Actions workflow. No custom headers or server redirects there: the security policy is a meta tag and old URLs get static redirect pages.
 - **Animation: `cascade`, not `turn`.** `turn` loops forever, which would need a pause control (WCAG 2.2.2) and is not calm. `cascade` plays once in 1.5 s and shows the finished grid with reduced motion.
 - **Visuals from brand guidelines v0.4 only.** The loop and other deck elements are outdated. The site uses the straight-stem "a", the parts grid, the single parts and the shapes.
 - **More variation and motion (Elia's feedback).** Bento grid for the four areas, a full-width statement band, tilted watches, a second animated grid (`rows`, starts on view) in the About closing band, a highlight sweep on headlines, a scroll-driven rise for the big "a" and cross-page view transitions. All motion is off with reduced motion.

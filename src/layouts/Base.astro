@@ -4,6 +4,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { htmlLang, ogLocale, routes, type Locale, type RouteKey } from '../lib/i18n';
 import { getSite } from '../lib/content';
+import { withBase } from '../lib/paths';
+import fontUrl from '../assets/fonts/lexend-latin.woff2?url';
 
 interface Props {
   locale: Locale;
@@ -16,7 +18,7 @@ interface Props {
 
 const { locale, route, title, description, noindex = false, partsGrid = false } = Astro.props;
 const site = await getSite(locale);
-const origin = Astro.site ?? new URL('https://attentionlab.ch');
+const origin = Astro.site ?? new URL('https://attentionlab-ch.github.io');
 const canonical = route ? new URL(routes[route][locale], origin).href : undefined;
 const alternates = route
   ? [
@@ -25,7 +27,7 @@ const alternates = route
       { hreflang: 'x-default', href: new URL(routes[route].de, origin).href },
     ]
   : [];
-const ogImage = new URL(`/og/og-${locale}.png`, origin).href;
+const ogImage = new URL(withBase(`/og/og-${locale}.png`), origin).href;
 ---
 
 <!doctype html>
@@ -38,11 +40,13 @@ const ogImage = new URL(`/og/og-${locale}.png`, origin).href;
     {noindex && <meta name="robots" content="noindex" />}
     {canonical && <link rel="canonical" href={canonical} />}
     {alternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
-    <link rel="preload" href="/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href={withBase('/favicon.ico')} sizes="32x32" />
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
+    <link rel="manifest" href={withBase('/site.webmanifest')} />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="theme-color" content="#F7F3E8" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="AttentionLab" />
@@ -54,7 +58,7 @@ const ogImage = new URL(`/og/og-${locale}.png`, origin).href;
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    {partsGrid && <script is:inline src="/js/parts-grid.js" defer></script>}
+    {partsGrid && <script is:inline src={withBase('/js/parts-grid.js')} defer></script>}
   </head>
   <body>
     <a class="skip-link button button--primary" href="#inhalt">{site.skipLink}</a>

@@ -10,7 +10,8 @@ Attribution: "AttentionLab, attentionlab.ch".
 
 Exceptions:
 
-- Lexend font (public/fonts/): SIL Open Font License 1.1, see public/fonts/OFL.txt.
+- Lexend font (src/assets/fonts/): SIL Open Font License 1.1, see
+  src/assets/fonts/OFL.txt.
 - FocusWatch screenshots (src/assets/focuswatch/) and the photo
   src/assets/images/wrist-task.webp come from the FocusWatch project at ZHAW
   and are used with permission of the project.

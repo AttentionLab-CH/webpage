@@ -3,20 +3,29 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 const settings = JSON.parse(readFileSync(new URL('./src/content/settings.json', import.meta.url), 'utf8'));
-const domain = String(settings.domain).replace(/^https?:\/\//, '').replace(/\/+$/, '');
-const site = `https://${domain}`;
+const domain = String(settings.domain ?? '').trim().replace(/^https?:\/\//, '').replace(/\/+$/, '');
+const site = process.env.SITE_URL ?? (domain ? `https://${domain}` : 'https://attentionlab-ch.github.io');
+const base = process.env.BASE_PATH ?? (domain ? '/' : '/webpage');
+const prefix = base.replace(/\/+$/, '');
 
 const pairs = [
   { de: '/', en: '/en/' },
   { de: '/ueber-uns/', en: '/en/about/' },
-];
+].map((pair) => ({ de: `${prefix}${pair.de}`, en: `${prefix}${pair.en}` }));
 
 export default defineConfig({
   site,
+  base,
   output: 'static',
   trailingSlash: 'always',
   build: {
     format: 'directory',
+  },
+  redirects: {
+    '/about': `${prefix}/ueber-uns/`,
+    '/de': `${prefix}/`,
+    '/de/ueber-uns': `${prefix}/ueber-uns/`,
+    '/en/ueber-uns': `${prefix}/en/about/`,
   },
   i18n: {
     defaultLocale: 'de',
