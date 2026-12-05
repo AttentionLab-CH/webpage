@@ -9,7 +9,7 @@ Static Astro site, two pages, German (default) and English. Content lives as YAM
 - **Animation: `cascade`, not `turn`.** `turn` loops forever, which would need a pause control (WCAG 2.2.2) and is not calm. `cascade` plays once in 1.5 s and shows the finished grid with reduced motion.
 - **Visuals from brand guidelines v0.4 only.** The loop and other deck elements are outdated. The site uses the straight-stem "a", the parts grid, the single parts and the shapes.
 - **More variation and motion (Elia's feedback).** Bento grid for the four areas, a full-width statement band, tilted watches, a second animated grid (`rows`, starts on view) in the About closing band, a highlight sweep on headlines, a scroll-driven rise for the big "a" and cross-page view transitions. All motion is off with reduced motion.
-- **Wording.** English copy says "people with attention challenges". German copy keeps "ADHS" because the long German word breaks badly on phones.
+- **Wording.** German mirrors English line by line: "attention challenges" is "Aufmerksamkeitsschwierigkeiten", "ADHD" is "ADHS". ADHD/ADHS only where the text is specifically about the diagnosis (FocusWatch, Living Lab, the "why" points).
 - **License.** Content under CC BY 4.0.
 
 ## Routes
