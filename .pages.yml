@@ -260,7 +260,7 @@ content:
   - name: photo
     label: Foto
     type: image
-    description: Optional. Quadratisch, echtes Foto, mindestens 600 × 600 Pixel. Ohne Foto erscheint das a auf einer Farbfläche.
+    description: 'Optional. Echtes Foto als JPG, PNG oder WebP, am besten quadratisch und mindestens 800 × 800 Pixel. Andere Formate werden quadratisch zugeschnitten, das Gesicht sollte im oberen Drittel sein. iPhone-Fotos (HEIC) vorher als JPG exportieren. Ohne Foto erscheint das a auf einer Farbfläche.'
     options: {media: team}
   - {name: email, label: E-Mail, type: string, description: 'Optional. Nur eintragen, wenn die Person das möchte.'}
   - name: order
