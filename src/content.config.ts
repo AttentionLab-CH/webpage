@@ -8,6 +8,8 @@ const optionalText = z.string().trim().optional().default('');
 const seo = z.object({
   title: text,
   description: text,
+  image: optionalText,
+  imageAlt: optionalText,
 });
 
 const headline = z.object({
@@ -147,7 +149,7 @@ const site = defineCollection({
   schema: z.object({
     skipLink: text,
     logoLabel: text,
-    nav: z.object({ label: text, about: text, events: text, join: text }),
+    nav: z.object({ label: text, about: text, events: text, join: text, open: text, close: text }),
     events: z.object({
       dateTba: text,
       tbaLabel: text,
@@ -173,6 +175,7 @@ const site = defineCollection({
       contact: text,
       focuswatch: text,
       linkedin: text,
+      website: text,
       license: text,
     }),
     notFound: z.object({ seoTitle: text, title: text, text, link: text }),
@@ -186,7 +189,10 @@ const team = defineCollection({
     roleDe: text,
     roleEn: text,
     linkedin: z.union([z.literal(''), z.url()]).optional().default(''),
+    website: z.union([z.literal(''), z.url()]).optional().default(''),
     photo: optionalText,
+    photoAltDe: optionalText,
+    photoAltEn: optionalText,
     email: z.union([z.literal(''), z.email()]).optional().default(''),
     order: z.number().int().optional().default(99),
   }),

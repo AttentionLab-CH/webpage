@@ -31,7 +31,15 @@ const areaStyles = [
 const screens = page.focuswatch.screens.map((screen) => ({ ...screen, src: resolveImage(screen.image) }));
 ---
 
-<Base locale={locale} route="home" title={page.seo.title} description={page.seo.description} partsGrid>
+<Base
+  locale={locale}
+  route="home"
+  title={page.seo.title}
+  description={page.seo.description}
+  image={page.seo.image ? resolveImage(page.seo.image) : undefined}
+  imageAlt={page.seo.imageAlt}
+  partsGrid
+>
   <section class="hero container" aria-labelledby="hero-title">
     <div class="hero-text on-dark">
       <Headline title={page.hero.title} highlight={page.hero.highlight} class="display" id="hero-title" />

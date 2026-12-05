@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Headline from '../components/Headline.astro';
 import EventCard from '../components/EventCard.astro';
-import { getSite } from '../lib/content';
+import { getSite, resolveImage } from '../lib/content';
 import { dateParts, getEvents } from '../lib/events';
 import type { Locale } from '../lib/i18n';
 import { settings } from '../lib/settings';
@@ -20,7 +20,14 @@ const { upcoming, past } = await getEvents(locale);
 const [featured, ...rest] = upcoming;
 ---
 
-<Base locale={locale} route="events" title={page.seo.title} description={page.seo.description}>
+<Base
+  locale={locale}
+  route="events"
+  title={page.seo.title}
+  description={page.seo.description}
+  image={page.seo.image ? resolveImage(page.seo.image) : undefined}
+  imageAlt={page.seo.imageAlt}
+>
   <section class="container" aria-labelledby="events-title">
     <div class="events-intro">
       <Headline title={page.hero.title} highlight={page.hero.highlight} class="h1" id="events-title" />

@@ -9,7 +9,7 @@ import markReversed from '../assets/brand/mark-reversed.svg';
 import partQuarter from '../assets/brand/part-01-quarter.svg';
 import partHalf from '../assets/brand/part-03-half-rise.svg';
 import partStem from '../assets/brand/part-05-stem.svg';
-import { getAbout, getTeam, resolveImage } from '../lib/content';
+import { getAbout, getSite, getTeam, resolveImage } from '../lib/content';
 import { joinAnchor, routes, type Locale } from '../lib/i18n';
 
 interface Props {
@@ -19,6 +19,7 @@ interface Props {
 const { locale } = Astro.props;
 const page = await getAbout(locale);
 const team = await getTeam(locale);
+const site = await getSite(locale);
 const howPhoto = resolveImage(page.how.photo);
 const parts = [partQuarter, partHalf, partStem];
 const principleTones = ['lime', 'sun', 'paper'] as const;
@@ -30,7 +31,15 @@ const tiles = [
 ] as const;
 ---
 
-<Base locale={locale} route="about" title={page.seo.title} description={page.seo.description} partsGrid>
+<Base
+  locale={locale}
+  route="about"
+  title={page.seo.title}
+  description={page.seo.description}
+  image={page.seo.image ? resolveImage(page.seo.image) : undefined}
+  imageAlt={page.seo.imageAlt}
+  partsGrid
+>
   <section class="container" aria-labelledby="about-title">
     <div class="intro on-dark">
       <div class="intro-text stack">
@@ -92,7 +101,7 @@ const tiles = [
             {member.photo ? (
               <Picture
                 src={member.photo}
-                alt=""
+                alt={member.photoAlt}
                 formats={['avif', 'webp']}
                 fallbackFormat="webp"
                 widths={[360, 540, 760]}
@@ -107,9 +116,15 @@ const tiles = [
             <div class="member-text">
               <h3 class="member-name">{member.name}</h3>
               <p class="member-role">{member.role}</p>
-              {member.linkedin && (
-                <p class="member-link">
-                  <a href={member.linkedin}>LinkedIn<span class="visually-hidden">: {member.name}</span></a>
+              {(member.linkedin || member.website) && (
+                <p class="member-links">
+                  {member.linkedin && (
+                    <a href={member.linkedin}>{site.footer.linkedin}<span class="visually-hidden">: {member.name}</span></a>
+                  )}
+                  {member.linkedin && member.website && <span class="member-sep" aria-hidden="true">·</span>}
+                  {member.website && (
+                    <a href={member.website}>{site.footer.website}<span class="visually-hidden">: {member.name}</span></a>
+                  )}
                 </p>
               )}
               {member.email && (
@@ -382,12 +397,23 @@ const tiles = [
   }
 
   .member-email,
-  .member-link {
+  .member-links {
     font-size: var(--type-small-size);
   }
 
+  .member-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--space-8);
+  }
+
+  .member-sep {
+    color: var(--text-secondary);
+  }
+
   .member-email a,
-  .member-link a {
+  .member-links a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;

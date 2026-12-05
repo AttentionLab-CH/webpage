@@ -5,6 +5,7 @@ import EventDate from '../components/EventDate.astro';
 import { getSite } from '../lib/content';
 import { dateParts, timeRange, type EventView } from '../lib/events';
 import { routes, type Locale } from '../lib/i18n';
+import { eventGraph, siteOrigin } from '../lib/seo';
 
 interface Props {
   locale: Locale;
@@ -17,15 +18,28 @@ const labels = site.events;
 const time = timeRange(event, locale);
 const tba = !event.date;
 const facts = [
-  { label: labels.date, value: event.date ? dateParts(event.date, locale).full : labels.dateTba },
+  { label: labels.date, value: event.date ? dateParts(event.date, locale).full : labels.dateTba, datetime: event.date },
   { label: labels.time, value: time },
   { label: labels.place, value: [event.place, event.address].filter(Boolean).join(', ') },
   { label: labels.audience, value: event.audience },
   { label: labels.cost, value: event.cost },
 ].filter((fact) => fact.value);
+const origin = siteOrigin(Astro.site);
+const url = new URL(event.paths[locale], origin).href;
+const structuredData = eventGraph(origin, event, locale, url);
 ---
 
-<Base locale={locale} route="events" paths={event.paths} title={`${event.title} · AttentionLab`} description={event.summary}>
+<Base
+  locale={locale}
+  route="events"
+  paths={event.paths}
+  title={`${event.title} · AttentionLab`}
+  description={event.summary}
+  image={event.image}
+  imageAlt={event.imageAlt}
+  ogType="article"
+  structuredData={structuredData}
+>
   <article>
     <div class="container">
       <p class="back">
@@ -71,7 +85,7 @@ const facts = [
           {facts.map((fact) => (
             <div>
               <dt>{fact.label}</dt>
-              <dd>{fact.value}</dd>
+              <dd>{fact.datetime ? <time datetime={fact.datetime}>{fact.value}</time> : fact.value}</dd>
             </div>
           ))}
         </dl>
@@ -219,7 +233,8 @@ const facts = [
 
     .event-facts {
       position: sticky;
-      inset-block-start: var(--space-24);
+      inset-block-start: calc(var(--header-offset, 0px) + var(--space-24));
+      transition: inset-block-start 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
   }
 </style>

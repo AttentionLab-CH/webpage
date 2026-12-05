@@ -1,10 +1,13 @@
 ---
 import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { htmlLang, ogLocale, otherLocale, routes, type Locale, type LocalePaths, type RouteKey } from '../lib/i18n';
 import { getSite } from '../lib/content';
 import { withBase } from '../lib/paths';
+import { jsonLd, siteGraph, siteOrigin, webPage } from '../lib/seo';
 import fontUrl from '../assets/fonts/lexend-latin.woff2?url';
 
 interface Props {
@@ -15,11 +18,29 @@ interface Props {
   noindex?: boolean;
   partsGrid?: boolean;
   paths?: LocalePaths;
+  /** Share image (Open Graph). Cropped to 1200 × 630. Falls back to the AttentionLab default. */
+  image?: ImageMetadata;
+  imageAlt?: string;
+  ogType?: 'website' | 'article';
+  /** Extra schema.org nodes for this page, merged into the site graph. */
+  structuredData?: Record<string, unknown>[];
 }
 
-const { locale, route, title, description, noindex = false, partsGrid = false, paths } = Astro.props;
+const {
+  locale,
+  route,
+  title,
+  description,
+  noindex = false,
+  partsGrid = false,
+  paths,
+  image,
+  imageAlt,
+  ogType = 'website',
+  structuredData = [],
+} = Astro.props;
 const site = await getSite(locale);
-const origin = Astro.site ?? new URL('https://attentionlab-ch.github.io');
+const origin = siteOrigin(Astro.site);
 const localePaths = paths ?? (route ? routes[route] : undefined);
 const canonical = localePaths ? new URL(localePaths[locale], origin).href : undefined;
 const alternates = localePaths
@@ -31,7 +52,19 @@ const alternates = localePaths
   : [];
 const languageHref = (localePaths ?? routes.home)[otherLocale(locale)];
 const isSubpage = Boolean(paths);
-const ogImage = new URL(withBase(`/og/og-${locale}.png`), origin).href;
+const shareImage = image
+  ? await getImage({ src: image, width: 1200, height: 630, fit: 'cover', position: 'center', format: 'jpg', quality: 82 })
+  : undefined;
+const ogImage = new URL(shareImage ? shareImage.src : withBase(`/og/og-${locale}.png`), origin).href;
+const ogImageType = shareImage ? 'image/jpeg' : 'image/png';
+const ogImageAlt = image ? imageAlt || title : (locale === 'de' ? 'AttentionLab, gemeinnütziger Verein aus der Schweiz' : 'AttentionLab, Swiss non-profit association');
+const graph = noindex
+  ? []
+  : [
+      ...siteGraph(origin),
+      ...(canonical ? [webPage(origin, { url: canonical, title, description, locale, image: ogImage })] : []),
+      ...structuredData,
+    ];
 ---
 
 <!doctype html>
@@ -40,8 +73,9 @@ const ogImage = new URL(withBase(`/og/og-${locale}.png`), origin).href;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    <script is:inline src={withBase('/js/site.js')}></script>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
     {canonical && <link rel="canonical" href={canonical} />}
     {alternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
     <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
@@ -52,16 +86,26 @@ const ogImage = new URL(withBase(`/og/og-${locale}.png`), origin).href;
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="theme-color" content="#F7F3E8" />
-    <meta property="og:type" content="website" />
+    <meta name="color-scheme" content="light" />
+    <meta name="author" content="AttentionLab" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="AttentionLab" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:locale" content={ogLocale[locale]} />
+    {localePaths && <meta property="og:locale:alternate" content={ogLocale[otherLocale(locale)]} />}
     {canonical && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content={ogImageType} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+    {graph.length > 0 && <script is:inline type="application/ld+json" set:html={jsonLd(graph)} />}
     {partsGrid && <script is:inline src={withBase('/js/parts-grid.js')} defer></script>}
     {partsGrid && <script is:inline src={withBase('/js/hero-grid.js')} defer></script>}
   </head>

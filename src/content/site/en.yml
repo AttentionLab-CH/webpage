@@ -5,6 +5,8 @@ nav:
   about: About
   events: Events
   join: Join us
+  open: Open menu
+  close: Close menu
 events:
   dateTba: Date to be announced
   tbaLabel: Date
@@ -32,6 +34,7 @@ footer:
   contact: Contact
   focuswatch: FocusWatch
   linkedin: LinkedIn
+  website: Website
   license: Content under CC BY 4.0
 notFound:
   seoTitle: Page not found · AttentionLab

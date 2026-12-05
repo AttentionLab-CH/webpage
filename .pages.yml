@@ -40,6 +40,12 @@ components:
       required: true
       description: Erscheint in Google und beim Teilen. Höchstens etwa 160 Zeichen.
       options: {maxlength: 200}
+    - name: image
+      label: Bild beim Teilen
+      type: image
+      description: 'Optional. Erscheint, wenn die Seite in WhatsApp, LinkedIn und Co. geteilt wird. Querformat, mindestens 1200 × 630 Pixel. Leer lassen, dann erscheint das AttentionLab-Standardbild.'
+      options: {media: images}
+    - {name: imageAlt, label: Beschreibung des Bilds beim Teilen, type: string, description: 'Was ist auf dem Bild zu sehen? Für Screenreader.'}
   headline: {type: string, label: Titel, required: true}
   highlight: {type: string, label: Markiertes Wort, description: 'Optional. Ein einzelnes Wort aus dem Titel, genau so geschrieben wie dort. Es bekommt den hellgrünen Hintergrund. Leer lassen für keine Markierung.'}
   home_hero:
@@ -194,6 +200,8 @@ components:
     - {name: about, label: Link «Über uns», type: string, required: true}
     - {name: events, label: Link «Veranstaltungen», type: string, required: true}
     - {name: join, label: Link «Mitmachen», type: string, required: true}
+    - {name: open, label: Knopf «Menü öffnen» (für Screenreader), type: string, required: true}
+    - {name: close, label: Knopf «Menü schliessen» (für Screenreader), type: string, required: true}
   site_events:
     label: Veranstaltungen (Beschriftungen)
     type: object
@@ -233,6 +241,7 @@ components:
     - {name: contact, label: Wort «Kontakt», type: string, required: true}
     - {name: focuswatch, label: Link zu FocusWatch, type: string, required: true}
     - {name: linkedin, label: Link zu LinkedIn, type: string, required: true}
+    - {name: website, label: Wort «Website» (beim Team), type: string, required: true}
     - {name: license, label: Lizenzhinweis, type: string, required: true}
   site_notFound:
     label: Seite nicht gefunden (404)
@@ -363,11 +372,14 @@ content:
   - {name: roleDe, label: Rolle (Deutsch), type: string, required: true}
   - {name: roleEn, label: Rolle (Englisch), type: string, required: true}
   - {name: linkedin, label: LinkedIn-Adresse, type: string, description: 'Optional. Ganze Adresse mit https://.'}
+  - {name: website, label: Eigene Website, type: string, description: 'Optional. Ganze Adresse mit https://, zum Beispiel https://beispiel.ch.'}
   - name: photo
     label: Foto
     type: image
     description: 'Optional. Echtes Foto als JPG, PNG oder WebP, am besten quadratisch und mindestens 800 × 800 Pixel. Andere Formate werden quadratisch zugeschnitten, das Gesicht sollte im oberen Drittel sein. iPhone-Fotos (HEIC) vorher als JPG exportieren. Ohne Foto erscheint das a auf einer Farbfläche.'
     options: {media: team}
+  - {name: photoAltDe, label: Bildbeschreibung (Deutsch), type: string, description: 'Optional. Der Name steht schon unter dem Foto. Nur ausfüllen, wenn auf dem Bild mehr zu sehen ist, zum Beispiel «Lena David im Gespräch an einem Workshop».'}
+  - {name: photoAltEn, label: Bildbeschreibung (Englisch), type: string}
   - {name: email, label: E-Mail, type: string, description: 'Optional. Nur eintragen, wenn die Person das möchte.'}
   - name: order
     label: Reihenfolge

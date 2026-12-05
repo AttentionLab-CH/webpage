@@ -41,9 +41,11 @@ export async function getTeam(locale: Locale) {
       name: data.name,
       role: locale === 'de' ? data.roleDe : data.roleEn,
       linkedin: data.linkedin,
+      website: data.website,
       email: data.email,
       order: data.order,
       photo: data.photo ? resolveImage(data.photo) : undefined,
+      photoAlt: locale === 'de' ? data.photoAltDe : data.photoAltEn,
     }))
     .sort((a, b) => a.order - b.order || a.name.localeCompare(b.name, 'de'));
 }
