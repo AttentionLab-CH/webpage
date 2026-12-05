@@ -1,0 +1,32 @@
+seo:
+  title: Über uns · AttentionLab
+  description: Wer wir sind, warum es AttentionLab gibt und wie wir arbeiten. Ein gemeinnütziger Verein aus Au ZH.
+hero:
+  title: Gute Hilfen für Menschen mit ADHS. Gemeinsam gemacht mit denen, die sie nutzen.
+  highlight: Gemeinsam
+  lead: AttentionLab ist ein Ort für Familien, Fachpersonen und Forschung, die den Alltag von Kindern mit Aufmerksamkeitsschwierigkeiten leichter machen wollen. Hier tauschen wir uns aus, beraten, finden und entwickeln gemeinsam Lösungen, die funktionieren.
+why:
+  title: Warum es uns gibt
+  items:
+    - Es gibt sehr viele Apps. Weder Fachpersonen noch Menschen mit ADHS können erkennen, welche wirklich helfen.
+    - Hilfen werden selten mit Menschen entwickelt, die selbst ADHS haben. Und wenn doch, bleiben sie eine Nische.
+    - Gute Werkzeuge aus der Forschung verschwinden oft, wenn das Projekt endet.
+how:
+  title: So arbeiten wir
+  items:
+    - title: Gemeinsam getestet
+      text: Wir testen neue Hilfen mit den Menschen, die sie nutzen. Zuerst hören wir zu.
+    - title: Offen über Evidenz
+      text: Wir sagen, was getestet ist und was nicht. Ergebnisse veröffentlichen wir, gute wie schlechte. Eigene Werkzeuge prüfen wir nie selbst.
+    - title: Datenschutz zuerst
+      text: Wir gehen sorgfältig mit Daten um, besonders wenn es um Kinder geht. Wir erklären immer, welche Daten wir erheben und wozu.
+  photo: /src/assets/images/wrist-task.webp
+  photoAlt: FocusWatch am Handgelenk während einer Testphase. Die Uhr zeigt den Schritt Schuhe.
+team:
+  title: Team
+  lead: Menschen aus Forschung, Entwicklung und Praxis bauen AttentionLab auf.
+closing:
+  title: Mach mit
+  text: Familien, Fachpersonen, Schulen, Stiftungen und Partner sind willkommen.
+  button: So kannst du mitmachen
+  graphicLabel: Grafik aus den Teilen des Buchstabens a auf zwei Reihen von Quadraten

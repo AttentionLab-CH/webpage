@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: 'Lexend'; src: url('../../public/fonts/lexend-latin.woff2') format('woff2'); font-weight: 100 900; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1200px; height: 630px; overflow: hidden; background: #F7F3E8; }
+.card { position: relative; width: 1200px; height: 630px; background: #1E5A40; font-family: 'Lexend', sans-serif; color: #F7F3E8; overflow: hidden; }
+.logo { position: absolute; left: 72px; top: 64px; width: 250px; }
+h1 { position: absolute; left: 72px; top: 188px; width: 640px; font-size: 62px; line-height: 1.15; font-weight: 700; letter-spacing: -0.04em; }
+.hl { display: inline-block; line-height: 1; padding: 0.03em 0.14em 0.15em; border-radius: 0.22em; background: #D6EC6B; color: #1E5A40; }
+.grid { position: absolute; right: 0; top: 0; width: 420px; height: 630px; overflow: hidden; }
+.grid img { width: 472px; height: auto; display: block; }
+</style>
+</head>
+<body>
+<div class="card">
+  <img class="logo" src="../../src/assets/brand/lockup-reversed.svg" alt="">
+  <h1 id="t"></h1>
+  <div class="grid"><img src="../../src/assets/brand/parts-grid.svg" alt=""></div>
+</div>
+<script>
+const p = new URLSearchParams(location.search);
+const title = p.get('title') || '';
+const word = p.get('highlight') || '';
+const h = document.getElementById('t');
+const i = word ? title.indexOf(word) : -1;
+if (i < 0) { h.textContent = title; } else {
+  h.append(title.slice(0, i));
+  const s = document.createElement('span'); s.className = 'hl'; s.textContent = word; h.append(s);
+  h.append(title.slice(i + word.length));
+}
+</script>
+</body>
+</html>

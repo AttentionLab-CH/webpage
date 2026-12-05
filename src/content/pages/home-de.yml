@@ -1,0 +1,50 @@
+seo:
+  title: AttentionLab · Digitale Hilfen für den Alltag mit ADHS
+  description: AttentionLab ist ein gemeinnütziger Verein aus der Schweiz. Wir entwickeln und testen digitale Hilfen für Menschen mit ADHS, gemeinsam mit Familien, Fachpersonen und Forschung.
+hero:
+  title: Ein neues Zuhause für den Alltag mit ADHS.
+  highlight: Alltag
+  lead: Ein gemeinnütziger Verein aus der Schweiz für Familien, Fachpersonen und Forschung.
+  button: Mitmachen
+  graphicLabel: Grafik aus den Teilen des Buchstabens a auf einem Raster aus Quadraten
+areas:
+  title: Was wir tun
+  lead: Vier Bereiche, die einander stärken.
+  items:
+    - name: Living Lab
+      text: Menschen mit ADHS, Familien und Fachpersonen testen neue Hilfen im Alltag.
+    - name: AttentionLab Reviewed
+      text: Wir prüfen bestehende Hilfen auf Evidenz, Sicherheit und Datenschutz und veröffentlichen die Ergebnisse.
+    - name: R&D Studio
+      text: Wir bauen Hilfen, die noch fehlen. Die erste ist FocusWatch.
+    - name: Network & Academy
+      text: Anlässe, Weiterbildungen für Fachpersonen und eine Übersicht über digitale Hilfen.
+statement:
+  title: Menschen mit ADHS und ihr Umfeld bekommen Unterstützung durch digitale Hilfen, denen sie vertrauen können.
+  highlight: vertrauen
+focuswatch:
+  title: FocusWatch, unser erstes Werkzeug
+  text: |-
+    FocusWatch ist eine App für die Apple Watch, gemacht für Kinder mit ADHS. Sie hilft beim Anfangen, Dranbleiben und Organisieren. Die Uhr erinnert mit einer leichten Vibration, führt durch Routinen und belohnt erledigte Aufgaben mit Murmeln.
+
+    Ob das im Alltag hilft, testen wir gerade mit Familien. FocusWatch ersetzt keine Therapie und keine Medikation.
+  credit: Ein von Innosuisse gefördertes Projekt der ZHAW.
+  link: Zu focus-watch.com
+  screens:
+    - image: /src/assets/focuswatch/writing.webp
+      alt: FocusWatch beim Schreiben. Die Uhr zeigt die Phase Denken.
+    - image: /src/assets/focuswatch/task-step.webp
+      alt: FocusWatch zeigt einen Schritt einer Checkliste, das Hausaufgabenheft.
+join:
+  title: Mach mit
+  text: Du willst mitreden, testen oder uns unterstützen? Schreib uns. Wir melden uns.
+  groups:
+    - title: Familien
+      text: Teste neue Hilfen im Alltag und sag uns, was wirklich hilft.
+    - title: Fachpersonen
+      text: Therapeut:innen, Ärzt:innen und Coaches bringen ihre Erfahrung ein.
+    - title: Schulen
+      text: Lehrpersonen und Schulpsychologie prüfen mit uns, was im Unterricht funktioniert.
+    - title: Stiftungen und Partner
+      text: Ihr helft, dass gute Hilfen nicht mit dem Projekt enden.
+  button: Schreib uns

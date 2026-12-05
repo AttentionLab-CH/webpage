@@ -1,0 +1,44 @@
+import { readFileSync } from 'node:fs';
+import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
+
+const settings = JSON.parse(readFileSync(new URL('./src/content/settings.json', import.meta.url), 'utf8'));
+const domain = String(settings.domain).replace(/^https?:\/\//, '').replace(/\/+$/, '');
+const site = `https://${domain}`;
+
+const pairs = [
+  { de: '/', en: '/en/' },
+  { de: '/ueber-uns/', en: '/en/about/' },
+];
+
+export default defineConfig({
+  site,
+  output: 'static',
+  trailingSlash: 'always',
+  build: {
+    format: 'directory',
+  },
+  i18n: {
+    defaultLocale: 'de',
+    locales: ['de', 'en'],
+    routing: {
+      prefixDefaultLocale: false,
+    },
+  },
+  integrations: [
+    sitemap({
+      filter: (page) => !page.includes('/404'),
+      serialize(item) {
+        const path = new URL(item.url).pathname;
+        const pair = pairs.find((p) => p.de === path || p.en === path);
+        if (pair) {
+          item.links = [
+            { lang: 'de-CH', url: new URL(pair.de, site).href },
+            { lang: 'en', url: new URL(pair.en, site).href },
+          ];
+        }
+        return item;
+      },
+    }),
+  ],
+});

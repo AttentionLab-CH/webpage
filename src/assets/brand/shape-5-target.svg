@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="400" height="400" viewBox="0 0 400 400">
+  <defs>
+    <clipPath id="clip-path-1">
+      <path d="M72 0 L328 0 C367.764 0 400 32.235 400 72 L400 328 C400 367.764 367.764 400 328 400 L72 400 C32.235 400 0 367.764 0 328 L0 72 C0 32.235 32.235 0 72 0 Z"/>
+    </clipPath>
+  </defs>
+  <title>shape-5-target.svg</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <g clip-path="url(#clip-path-1)">
+      <rect x="0" y="0" width="400" height="400" fill="#1e5a40"/>
+      <circle cx="141.252" cy="200" r="112" fill="#d6ec6b"/>
+      <circle cx="323.861" cy="200" r="40" fill="#f2b53a"/>
+    </g>
+  </g>
+</svg>

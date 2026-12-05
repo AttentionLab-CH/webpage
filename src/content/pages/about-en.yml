@@ -1,0 +1,32 @@
+seo:
+  title: About · AttentionLab
+  description: Who we are, why AttentionLab exists and how we work. A Swiss non-profit association based in Au ZH.
+hero:
+  title: Good tools for people with attention challenges. Made together with those who use them.
+  highlight: together
+  lead: AttentionLab is a home for families, professionals and researchers who want to make everyday life easier for children with attention challenges. A place to talk, give advice, find tools and build solutions that work, together.
+why:
+  title: Why we exist
+  items:
+    - There are too many apps. Neither experts nor people with ADHD can tell which ones really help.
+    - Tools are rarely built with people who have ADHD themselves. When they are, they stay niche.
+    - Good research tools often disappear when the project ends.
+how:
+  title: How we work
+  items:
+    - title: Tested together
+      text: We test new tools with the people who use them. We listen first.
+    - title: Open about evidence
+      text: We say what has been tested and what has not. We publish results, good or bad. We never review our own tools.
+    - title: Privacy first
+      text: We are careful with data, especially about children. We always explain which data we collect and why.
+  photo: /src/assets/images/wrist-task.webp
+  photoAlt: FocusWatch on a wrist during a test phase. The watch shows the step shoes.
+team:
+  title: Team
+  lead: People from research, development and practice are building AttentionLab.
+closing:
+  title: Join us
+  text: Families, professionals, schools, foundations and partners are welcome.
+  button: How you can join
+  graphicLabel: Graphic made from the parts of the letter a on two rows of squares

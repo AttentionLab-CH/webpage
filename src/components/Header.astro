@@ -1,0 +1,91 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/lockup-primary.svg';
+import LanguageLink from './LanguageLink.astro';
+import { joinAnchor, routes, type Locale, type RouteKey } from '../lib/i18n';
+import type { getSite } from '../lib/content';
+
+interface Props {
+  locale: Locale;
+  route: RouteKey | null;
+  site: Awaited<ReturnType<typeof getSite>>;
+}
+
+const { locale, route, site } = Astro.props;
+const home = routes.home[locale];
+const about = routes.about[locale];
+---
+
+<header class="site-header container">
+  <a class="logo" href={home} aria-current={route === 'home' ? 'page' : undefined}>
+    <Image src={logo} alt={site.logoLabel} width={160} height={24} loading="eager" />
+  </a>
+  <nav aria-label={site.nav.label}>
+    <ul class="nav-list">
+      <li><a href={about} aria-current={route === 'about' ? 'page' : undefined}>{site.nav.about}</a></li>
+      <li><a href={`${home}#${joinAnchor}`}>{site.nav.join}</a></li>
+      <li>
+        <LanguageLink locale={locale} route={route} label={site.languageLink.label} />
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: var(--space-32);
+    row-gap: var(--space-8);
+    padding-block: var(--space-16);
+  }
+
+  .logo {
+    display: block;
+    padding-block: var(--space-12);
+    border-radius: 4px;
+  }
+
+  .logo img {
+    width: 148px;
+    height: auto;
+  }
+
+  .nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-8) var(--space-24);
+    margin-inline-start: calc(-1 * var(--space-8));
+  }
+
+  .nav-list :global(a) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: var(--space-8);
+    color: var(--heading);
+    font-weight: 500;
+    font-size: 17px;
+    text-decoration: none;
+  }
+
+  .nav-list :global(a:hover),
+  .nav-list :global(a[aria-current='page']) {
+    text-decoration: underline;
+    text-decoration-thickness: 0.12em;
+    text-underline-offset: 0.3em;
+  }
+
+  @media (min-width: 720px) {
+    .logo img {
+      width: 168px;
+    }
+
+    .nav-list {
+      margin-inline-start: 0;
+    }
+  }
+</style>

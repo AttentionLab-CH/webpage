@@ -1,0 +1,25 @@
+---
+interface Props {
+  title: string;
+  highlight?: string;
+  tag?: 'h1' | 'h2';
+  class?: string;
+  id?: string;
+}
+
+const { title, highlight = '', tag: Tag = 'h1', class: className, id } = Astro.props;
+const word = highlight.trim();
+const index = word ? title.indexOf(word) : -1;
+const parts =
+  index >= 0
+    ? { before: title.slice(0, index), word, after: title.slice(index + word.length) }
+    : null;
+---
+
+<Tag class={className} id={id}>
+  {parts ? (
+    <Fragment>{parts.before}<span class="highlight">{parts.word}</span>{parts.after}</Fragment>
+  ) : (
+    title
+  )}
+</Tag>

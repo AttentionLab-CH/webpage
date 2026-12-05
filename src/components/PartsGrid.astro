@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import grid from '../assets/brand/parts-grid.svg';
+
+interface Props {
+  label: string;
+  variant?: 'cascade' | 'rows' | 'build' | 'shuffle' | 'puzzle';
+  start?: 'load' | 'view';
+  cols?: 3 | 6;
+  class?: string;
+}
+
+const { label, variant, start = 'view', cols = 3, class: className } = Astro.props;
+const ratio = cols === 6 ? 6 / 2 : 3 / 4;
+---
+
+<div class:list={['parts-frame', className]} style={`--parts-ratio: ${ratio}`}>
+  {variant ? (
+    <div class="parts-grid" data-al-parts={variant} data-cols={cols} data-start={start} data-seed="7" role="img" aria-label={label}>
+      {cols === 3 && <Image src={grid} alt="" width={600} height={800} loading="eager" class="parts-fallback" />}
+    </div>
+  ) : (
+    <Image src={grid} alt={label} width={600} height={800} class="parts-grid" />
+  )}
+</div>
+
+<style>
+  .parts-frame {
+    container-type: size;
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    background: var(--ground);
+  }
+
+  .parts-grid {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    width: max(100cqw, calc(100cqh * var(--parts-ratio)));
+    max-width: none;
+  }
+
+  .parts-grid :global(.parts-fallback) {
+    width: 100%;
+    max-width: none;
+  }
+</style>

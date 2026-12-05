@@ -1,0 +1,15 @@
+---
+import { htmlLang, otherLocale, routes, type Locale, type RouteKey } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+  route: RouteKey | null;
+  label: string;
+}
+
+const { locale, route, label } = Astro.props;
+const target = otherLocale(locale);
+const href = routes[route ?? 'home'][target];
+---
+
+<a class="lang-link" href={href} hreflang={htmlLang[target]} lang={htmlLang[target]}>{label}</a>

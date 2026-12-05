@@ -1,0 +1,19 @@
+AttentionLab website
+Copyright (c) 2026 Verein AttentionLab
+
+Unless noted otherwise below, the content and code in this repository are
+licensed under the Creative Commons Attribution 4.0 International License
+(CC BY 4.0). To view a copy of this license, visit
+https://creativecommons.org/licenses/by/4.0/
+
+Attribution: "AttentionLab, attentionlab.ch".
+
+Exceptions:
+
+- Lexend font (public/fonts/): SIL Open Font License 1.1, see public/fonts/OFL.txt.
+- FocusWatch screenshots (src/assets/focuswatch/) and the photo
+  src/assets/images/wrist-task.webp come from the FocusWatch project at ZHAW
+  and are used with permission of the project.
+- The AttentionLab name and logo identify the association. The license does
+  not grant the right to use them in a way that suggests endorsement by
+  AttentionLab.

@@ -1,0 +1,319 @@
+media:
+- name: images
+  label: Bilder
+  input: src/assets/images
+  output: /src/assets/images
+  extensions: [jpg, jpeg, png, webp, avif]
+  rename: safe
+- name: team
+  label: Teamfotos
+  input: src/assets/team
+  output: /src/assets/team
+  extensions: [jpg, jpeg, png, webp, avif]
+  rename: safe
+- name: focuswatch
+  label: FocusWatch-Screenshots
+  input: src/assets/focuswatch
+  output: /src/assets/focuswatch
+  extensions: [jpg, jpeg, png, webp, avif]
+  rename: safe
+components:
+  seo:
+    type: object
+    label: Suchmaschinen und Teilen
+    fields:
+    - name: title
+      label: Seitentitel
+      type: string
+      required: true
+      description: Erscheint im Browser-Tab und in Google. Höchstens etwa 60 Zeichen.
+      options: {maxlength: 80}
+    - name: description
+      label: Kurzbeschreibung
+      type: text
+      required: true
+      description: Erscheint in Google und beim Teilen. Höchstens etwa 160 Zeichen.
+      options: {maxlength: 200}
+  headline: {type: string, label: Titel, required: true}
+  highlight: {type: string, label: Markiertes Wort, description: 'Optional. Ein einzelnes Wort aus dem Titel, genau so geschrieben wie dort. Es bekommt den hellgrünen Hintergrund. Leer lassen für keine Markierung.'}
+  home_hero:
+    label: Einstieg
+    type: object
+    fields:
+    - {name: title, component: headline}
+    - {name: highlight, component: highlight}
+    - {name: lead, label: Satz unter dem Titel, type: text, required: true}
+    - {name: button, label: Text auf dem Knopf, type: string, required: true}
+    - {name: graphicLabel, label: Beschreibung der Grafik, type: string, required: true, description: Für Screenreader. Beschreibt das bewegte Raster.}
+  home_areas:
+    label: Vier Bereiche
+    type: object
+    fields:
+    - {name: title, label: Titel, type: string, required: true}
+    - {name: lead, label: Satz neben dem Titel, type: string}
+    - name: items
+      label: Bereiche
+      description: Genau vier. Die Farben folgen der Reihenfolge (hellgrün, dunkelgrün, gelb, weiss).
+      type: object
+      list:
+        min: 4
+        max: 4
+        collapsible:
+          collapsed: true
+          summary: '{fields.name}'
+      fields:
+      - {name: name, label: Name, type: string, required: true}
+      - {name: text, label: Ein Satz, type: text, required: true}
+  home_statement:
+    label: Grosser Satz
+    type: object
+    fields:
+    - {name: title, label: Satz, type: text, required: true}
+    - {name: highlight, component: highlight}
+  home_focuswatch:
+    label: FocusWatch
+    type: object
+    fields:
+    - {name: title, label: Titel, type: string, required: true}
+    - {name: text, label: Text, type: text, required: true, description: Eine Leerzeile beginnt einen neuen Absatz.}
+    - {name: credit, label: Förderhinweis, type: string, required: true}
+    - {name: link, label: Text auf dem Knopf zu focus-watch.com, type: string, required: true}
+    - name: screens
+      label: Screenshots der Uhr
+      description: Ein bis drei Bilder, Format etwa 416 × 496 Pixel.
+      type: object
+      list: {min: 1, max: 3}
+      fields:
+      - name: image
+        label: Bild
+        type: image
+        required: true
+        options: {media: focuswatch}
+      - {name: alt, label: Bildbeschreibung, type: string, required: true, description: 'Was ist auf dem Bild zu sehen? Für Screenreader.'}
+  home_join:
+    label: Mitmachen
+    type: object
+    fields:
+    - {name: title, label: Titel, type: string, required: true}
+    - {name: text, label: Text, type: text, required: true}
+    - name: groups
+      label: Gruppen
+      type: object
+      list:
+        min: 1
+        max: 6
+        collapsible:
+          collapsed: true
+          summary: '{fields.title}'
+      fields:
+      - {name: title, label: Gruppe, type: string, required: true}
+      - {name: text, label: Ein Satz, type: text, required: true}
+    - {name: button, label: Text auf dem Knopf, type: string, required: true, description: Der Knopf öffnet eine E-Mail an die Kontaktadresse aus den Einstellungen.}
+  about_hero:
+    label: Einstieg
+    type: object
+    fields:
+    - {name: title, component: headline}
+    - {name: highlight, component: highlight}
+    - {name: lead, label: Text unter dem Titel, type: text, required: true}
+  about_why:
+    label: Warum es uns gibt
+    type: object
+    fields:
+    - {name: title, label: Titel, type: string, required: true}
+    - name: items
+      label: Gründe
+      type: text
+      required: true
+      list: {min: 1, max: 6}
+  about_how:
+    label: So arbeiten wir
+    type: object
+    fields:
+    - {name: title, label: Titel, type: string, required: true}
+    - name: items
+      label: Grundsätze
+      type: object
+      list:
+        min: 1
+        max: 6
+        collapsible:
+          collapsed: true
+          summary: '{fields.title}'
+      fields:
+      - {name: title, label: Grundsatz, type: string, required: true}
+      - {name: text, label: Text, type: text, required: true}
+    - name: photo
+      label: Foto
+      type: image
+      required: true
+      description: Echte Menschen, natürliches Licht. Nur mit schriftlicher Einwilligung der gezeigten Personen.
+      options: {media: images}
+    - {name: photoAlt, label: Bildbeschreibung, type: string, required: true}
+  about_team:
+    label: Team
+    type: object
+    fields:
+    - {name: title, label: Titel, type: string, required: true}
+    - {name: lead, label: Satz unter dem Titel, type: string}
+  about_closing:
+    label: Abschluss
+    type: object
+    fields:
+    - {name: title, label: Titel, type: string, required: true}
+    - {name: text, label: Text, type: text, required: true}
+    - {name: button, label: Text auf dem Knopf, type: string, required: true}
+    - {name: graphicLabel, label: Beschreibung der Grafik, type: string, required: true}
+  site_skipLink: {label: Link «Zum Inhalt springen», type: string, required: true, description: 'Nur sichtbar für Menschen, die mit der Tastatur navigieren.'}
+  site_logoLabel: {label: Beschreibung des Logos, type: string, required: true}
+  site_nav:
+    label: Navigation
+    type: object
+    fields:
+    - {name: label, label: Name der Navigation (für Screenreader), type: string, required: true}
+    - {name: about, label: Link «Über uns», type: string, required: true}
+    - {name: join, label: Link «Mitmachen», type: string, required: true}
+  site_languageLink:
+    label: Sprachwechsel
+    type: object
+    fields:
+    - {name: label, label: Name der anderen Sprache, type: string, required: true}
+  site_footer:
+    label: Fusszeile
+    type: object
+    fields:
+    - {name: label, label: Name der Fusszeile (für Screenreader), type: string, required: true}
+    - {name: nonProfit, label: Wort «gemeinnützig», type: string, required: true}
+    - {name: contact, label: Wort «Kontakt», type: string, required: true}
+    - {name: focuswatch, label: Link zu FocusWatch, type: string, required: true}
+    - {name: linkedin, label: Link zu LinkedIn, type: string, required: true}
+    - {name: license, label: Lizenzhinweis, type: string, required: true}
+  site_notFound:
+    label: Seite nicht gefunden (404)
+    type: object
+    fields:
+    - {name: seoTitle, label: Seitentitel, type: string, required: true}
+    - {name: title, label: Titel, type: string, required: true}
+    - {name: text, label: Text, type: string, required: true}
+    - {name: link, label: Link zur Startseite, type: string, required: true}
+content:
+- name: pages
+  label: Seiten
+  type: group
+  items:
+  - name: home-de
+    label: Startseite (Deutsch)
+    type: file
+    path: src/content/pages/home-de.yml
+    format: yaml
+    operations: {delete: false}
+    fields: &id001
+    - {name: seo, component: seo}
+    - {name: hero, component: home_hero}
+    - {name: areas, component: home_areas}
+    - {name: statement, component: home_statement}
+    - {name: focuswatch, component: home_focuswatch}
+    - {name: join, component: home_join}
+  - name: home-en
+    label: Startseite (Englisch)
+    type: file
+    path: src/content/pages/home-en.yml
+    format: yaml
+    operations: {delete: false}
+    fields: *id001
+  - name: about-de
+    label: Über uns (Deutsch)
+    type: file
+    path: src/content/pages/about-de.yml
+    format: yaml
+    operations: {delete: false}
+    fields: &id002
+    - {name: seo, component: seo}
+    - {name: hero, component: about_hero}
+    - {name: why, component: about_why}
+    - {name: how, component: about_how}
+    - {name: team, component: about_team}
+    - {name: closing, component: about_closing}
+  - name: about-en
+    label: Über uns (Englisch)
+    type: file
+    path: src/content/pages/about-en.yml
+    format: yaml
+    operations: {delete: false}
+    fields: *id002
+- name: team
+  label: Team
+  type: collection
+  path: src/content/team
+  format: yaml
+  filename: '{fields.name}.yml'
+  create: {label: Person hinzufügen}
+  view:
+    primary: name
+    fields: [name, roleDe, order]
+    sort: [order, name]
+    default: {sort: order, order: asc}
+  fields:
+  - {name: name, label: Name, type: string, required: true}
+  - {name: roleDe, label: Rolle (Deutsch), type: string, required: true}
+  - {name: roleEn, label: Rolle (Englisch), type: string, required: true}
+  - name: photo
+    label: Foto
+    type: image
+    description: Optional. Quadratisch, echtes Foto, mindestens 600 × 600 Pixel. Ohne Foto erscheint das a auf einer Farbfläche.
+    options: {media: team}
+  - {name: email, label: E-Mail, type: string, description: 'Optional. Nur eintragen, wenn die Person das möchte.'}
+  - name: order
+    label: Reihenfolge
+    type: number
+    default: 10
+    description: Kleinere Zahl steht weiter vorne.
+    options: {min: 0}
+- name: navigation
+  label: Navigation und Fusszeile
+  type: group
+  items:
+  - name: site-de
+    label: Deutsch
+    type: file
+    path: src/content/site/de.yml
+    format: yaml
+    operations: {delete: false}
+    fields: &id003
+    - {name: skipLink, component: site_skipLink}
+    - {name: logoLabel, component: site_logoLabel}
+    - {name: nav, component: site_nav}
+    - {name: languageLink, component: site_languageLink}
+    - {name: footer, component: site_footer}
+    - {name: notFound, component: site_notFound}
+  - name: site-en
+    label: Englisch
+    type: file
+    path: src/content/site/en.yml
+    format: yaml
+    operations: {delete: false}
+    fields: *id003
+- name: settings
+  label: Einstellungen
+  type: file
+  path: src/content/settings.json
+  format: json
+  operations: {delete: false}
+  fields:
+  - name: domain
+    label: Domain
+    type: string
+    required: true
+    description: 'Ohne https://, zum Beispiel attentionlab.ch. Wird für Links in Google und beim Teilen gebraucht.'
+  - {name: contactEmail, label: Kontakt-E-Mail, type: string, required: true}
+  - {name: focuswatchUrl, label: Adresse der FocusWatch-Website, type: string, required: true}
+  - {name: linkedinUrl, label: LinkedIn-Adresse, type: string, description: 'Optional. Leer lassen, dann erscheint kein LinkedIn-Link.'}
+  - name: association
+    label: Verein
+    type: object
+    fields:
+    - {name: name, label: Name, type: string, required: true}
+    - {name: place, label: Sitz, type: string, required: true}
+    - {name: uid, label: UID, type: string, required: true}
+settings:
+  content: {merge: true}

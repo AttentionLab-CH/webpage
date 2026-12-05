@@ -1,0 +1,12 @@
+---
+import { Image } from 'astro:assets';
+import mark from '../assets/brand/icon-large-lime.svg';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<Image src={mark} alt="" width={1024} height={1024} class:list={['big-a', className]} aria-hidden="true" />

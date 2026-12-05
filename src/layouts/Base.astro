@@ -1,0 +1,67 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { htmlLang, ogLocale, routes, type Locale, type RouteKey } from '../lib/i18n';
+import { getSite } from '../lib/content';
+
+interface Props {
+  locale: Locale;
+  route: RouteKey | null;
+  title: string;
+  description: string;
+  noindex?: boolean;
+  partsGrid?: boolean;
+}
+
+const { locale, route, title, description, noindex = false, partsGrid = false } = Astro.props;
+const site = await getSite(locale);
+const origin = Astro.site ?? new URL('https://attentionlab.ch');
+const canonical = route ? new URL(routes[route][locale], origin).href : undefined;
+const alternates = route
+  ? [
+      { hreflang: 'de-CH', href: new URL(routes[route].de, origin).href },
+      { hreflang: 'en', href: new URL(routes[route].en, origin).href },
+      { hreflang: 'x-default', href: new URL(routes[route].de, origin).href },
+    ]
+  : [];
+const ogImage = new URL(`/og/og-${locale}.png`, origin).href;
+---
+
+<!doctype html>
+<html lang={htmlLang[locale]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    {alternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
+    <link rel="preload" href="/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#F7F3E8" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AttentionLab" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={ogLocale[locale]} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {partsGrid && <script is:inline src="/js/parts-grid.js" defer></script>}
+  </head>
+  <body>
+    <a class="skip-link button button--primary" href="#inhalt">{site.skipLink}</a>
+    <Header locale={locale} route={route} site={site} />
+    <main id="inhalt" tabindex="-1">
+      <slot />
+    </main>
+    <Footer locale={locale} route={route} site={site} />
+  </body>
+</html>

@@ -1,0 +1,68 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  class?: string;
+}
+
+const { src, alt, class: className } = Astro.props;
+---
+
+<figure class:list={['watch', className]}>
+  <span class="watch-crown" aria-hidden="true"></span>
+  <div class="watch-case">
+    <div class="watch-glass">
+    <Picture
+      src={src}
+      alt={alt}
+      formats={['avif', 'webp']}
+      fallbackFormat="webp"
+      widths={[208, 324, 416]}
+      sizes="(min-width: 1100px) 208px, (min-width: 720px) 180px, 40vw"
+      class="watch-screen"
+    />
+    </div>
+  </div>
+</figure>
+
+<style>
+  .watch {
+    position: relative;
+    width: 100%;
+  }
+
+  .watch-case {
+    position: relative;
+    padding: max(8px, 5%);
+    border-radius: 26%;
+    background: var(--color-deep);
+  }
+
+  .watch-glass {
+    padding: max(12px, 9%);
+    border-radius: 22%;
+    background: #050806;
+  }
+
+  .watch-crown {
+    position: absolute;
+    inset-inline-end: -4%;
+    inset-block-start: 26%;
+    width: 6%;
+    height: 16%;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    background: var(--color-deep);
+  }
+
+  .watch :global(.watch-screen) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 416 / 496;
+    object-fit: cover;
+    border-radius: 8%;
+  }
+</style>

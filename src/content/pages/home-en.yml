@@ -1,0 +1,50 @@
+seo:
+  title: AttentionLab · Digital tools for everyday life with attention challenges
+  description: AttentionLab is a Swiss non-profit association. We develop and test digital tools for people with attention challenges, together with families, professionals and researchers.
+hero:
+  title: A new home for everyday life with attention challenges.
+  highlight: attention
+  lead: A Swiss non-profit for families, professionals and researchers.
+  button: Join us
+  graphicLabel: Graphic made from the parts of the letter a on a grid of squares
+areas:
+  title: What we do
+  lead: Four areas that support each other.
+  items:
+    - name: Living Lab
+      text: People with ADHD, families and professionals test new tools in everyday life.
+    - name: AttentionLab Reviewed
+      text: We review existing tools for evidence, safety and privacy and publish the results.
+    - name: R&D Studio
+      text: We build tools that are missing. The first one is FocusWatch.
+    - name: Network & Academy
+      text: Events, training for professionals and an overview of digital tools.
+statement:
+  title: People with attention challenges and those around them get support from digital tools they can trust.
+  highlight: trust
+focuswatch:
+  title: FocusWatch, our first tool
+  text: |-
+    FocusWatch is an Apple Watch app made for children with ADHD. It helps them get started, stay on task and get organised. The watch reminds them with a light vibration, guides them through routines and rewards finished tasks with marbles.
+
+    We are testing with families whether this helps in everyday life. FocusWatch does not replace therapy or medication.
+  credit: An Innosuisse-funded project at ZHAW.
+  link: Go to focus-watch.com
+  screens:
+    - image: /src/assets/focuswatch/writing.webp
+      alt: FocusWatch during writing. The watch shows the thinking phase.
+    - image: /src/assets/focuswatch/task-step.webp
+      alt: FocusWatch shows one step of a checklist, the homework notebook.
+join:
+  title: Join us
+  text: Do you want to have a say, test tools or support us? Write to us. We will get back to you.
+  groups:
+    - title: Families
+      text: Test new tools in everyday life and tell us what really helps.
+    - title: Professionals
+      text: Therapists, doctors and coaches bring in their experience.
+    - title: Schools
+      text: Teachers and school psychologists check with us what works in class.
+    - title: Foundations and partners
+      text: You help make sure good tools do not end with the project.
+  button: Write to us
