@@ -30,13 +30,13 @@ When you contact us by email or sign up for an event, we process the data you se
 
 We use this data only to answer your request, handle your sign-up and keep you informed about that event. We do not pass it on and do not sell it. We only send you a newsletter if you explicitly ask for one.
 
-Please do not send us health data, such as diagnoses or reports about your child. We do not need it for a sign-up. If you send us such information anyway, we treat it confidentially and use it only for your request.
+Please do not send us health data, such as diagnoses or reports about your child. We do not need it for a sign-up. If you send us such information anyway, we treat it confidentially, use it only to answer your request and delete it afterwards.
 
 Our email is handled by Infomaniak Network SA in Geneva, Switzerland. The provider processes messages on our behalf.
 
 ## How long we keep data
 
-We delete your emails and sign-up details no later than 24 months after our last contact. This does not apply if you are a member, if we keep working together, or if the law requires us to keep them longer.
+We keep your emails and sign-up details for as long as we need them for your request, the event or our continued work together, for example while you are a member. After that, we delete them, unless the law requires us to keep them longer.
 
 ## Links to other websites
 
@@ -47,6 +47,17 @@ Our website contains links, for example to focus-watch.com. When you follow a li
 You can ask us at any time what data we hold about you. You can also ask us to correct wrong data or to delete your data. You can object to the processing and ask for a copy of your data. To do so, write to [info@attentionlab.ch](mailto:info@attentionlab.ch).
 
 If you think we are not handling your data properly, you can file a complaint with the [Federal Data Protection and Information Commissioner (FDPIC)](https://www.edoeb.admin.ch/en).
+
+## For people in the EU
+
+Where the EU General Data Protection Regulation (GDPR) applies, we rely on these legal bases:
+
+- Providing the website and GitHub's server logs: our legitimate interest in a secure, working website (Art. 6(1)(f) GDPR)
+- Answering your emails: our legitimate interest in responding to requests (Art. 6(1)(f) GDPR)
+- Event sign-ups: arranging your participation (Art. 6(1)(b) GDPR)
+- Health information you send us voluntarily: your explicit consent (Art. 9(2)(a) GDPR), which you can withdraw at any time
+
+You can also ask us to restrict the processing, and you can complain to the data protection authority in your country.
 
 ## Changes
 
