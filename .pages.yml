@@ -65,7 +65,7 @@ components:
     - {name: lead, label: Satz neben dem Titel, type: string}
     - name: items
       label: Bereiche
-      description: Genau vier. Die Farben folgen der Reihenfolge (hellgrün, dunkelgrün, gelb, weiss).
+      description: Genau vier. Die Farben folgen der Reihenfolge (hellgrün, dunkelgrün, gelb, salbeigrün).
       type: object
       list:
         min: 4
