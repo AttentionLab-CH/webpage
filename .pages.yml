@@ -242,6 +242,7 @@ components:
     - {name: focuswatch, label: Link zu FocusWatch, type: string, required: true}
     - {name: linkedin, label: Link zu LinkedIn, type: string, required: true}
     - {name: website, label: Wort «Website» (beim Team), type: string, required: true}
+    - {name: privacy, label: Link «Datenschutz», type: string, required: true}
     - {name: license, label: Lizenzhinweis, type: string, required: true}
   site_notFound:
     label: Seite nicht gefunden (404)
@@ -315,6 +316,29 @@ content:
     format: yaml
     operations: {delete: false}
     fields: *id_events_page
+  - name: privacy-de
+    label: Datenschutz (Deutsch)
+    type: file
+    path: src/content/legal/privacy-de.md
+    format: yaml-frontmatter
+    operations: {delete: false}
+    fields: &id_privacy
+    - name: seo
+      label: Suchmaschinen
+      type: object
+      fields:
+      - {name: title, label: Seitentitel, type: string, required: true}
+      - {name: description, label: Kurzbeschreibung, type: text, required: true}
+    - {name: title, label: Titel, type: string, required: true}
+    - {name: updated, label: Stand, type: string, required: true, description: 'Datum der letzten Änderung, zum Beispiel «6. Dezember 2026». Bei jeder inhaltlichen Änderung anpassen.'}
+    - {name: body, label: Text, type: rich-text, options: {media: false}, description: 'Zwischentitel als Überschrift 2. Änderungen immer auch in der englischen Fassung nachführen.'}
+  - name: privacy-en
+    label: Datenschutz (Englisch)
+    type: file
+    path: src/content/legal/privacy-en.md
+    format: yaml-frontmatter
+    operations: {delete: false}
+    fields: *id_privacy
 - name: events
   label: Veranstaltungen
   type: collection

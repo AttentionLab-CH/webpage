@@ -34,6 +34,10 @@ export async function getAbout(locale: Locale) {
   return (await required(getEntry('aboutPages', `about-${locale}`), `pages/about-${locale}.yml`)).data;
 }
 
+export async function getPrivacy(locale: Locale) {
+  return required(getEntry('legalPages', `privacy-${locale}`), `legal/privacy-${locale}.md`);
+}
+
 export async function getTeam(locale: Locale) {
   const entries = await getCollection('team');
   return entries
