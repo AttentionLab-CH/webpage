@@ -9,6 +9,7 @@ import EventCard from '../components/EventCard.astro';
 import shapeTarget from '../assets/brand/shape-5-target.svg';
 import shapeHalf from '../assets/brand/shape-1-half.svg';
 import shapeQuarter from '../assets/brand/shape-2-quarter.svg';
+import shapeStem from '../assets/brand/part-05-stem.svg';
 import { getHome, getSite, paragraphs, resolveImage } from '../lib/content';
 import { getEvents } from '../lib/events';
 import { joinAnchor, routes, type Locale } from '../lib/i18n';
@@ -26,7 +27,7 @@ const areaStyles = [
   { tone: 'lime', shape: shapeTarget },
   { tone: 'forest', shape: shapeHalf },
   { tone: 'sun', shape: shapeQuarter },
-  { tone: 'paper', shape: undefined },
+  { tone: 'sage', shape: shapeStem },
 ] as const;
 const screens = page.focuswatch.screens.map((screen) => ({ ...screen, src: resolveImage(screen.image) }));
 ---
@@ -255,8 +256,9 @@ const screens = page.focuswatch.screens.map((screen) => ({ ...screen, src: resol
     padding-block-end: 128px;
   }
 
-  .area--paper {
-    background: var(--surface);
+  .area--sage {
+    background: var(--block-sage);
+    padding-block-end: 128px;
   }
 
   @media (min-width: 720px) {
@@ -295,7 +297,6 @@ const screens = page.focuswatch.screens.map((screen) => ({ ...screen, src: resol
 
     .area--4 {
       grid-column: span 7;
-      justify-content: flex-end;
     }
 
     .area--1 :global(.area-shape) {
@@ -305,7 +306,8 @@ const screens = page.focuswatch.screens.map((screen) => ({ ...screen, src: resol
     }
 
     .area--2 :global(.area-shape),
-    .area--3 :global(.area-shape) {
+    .area--3 :global(.area-shape),
+    .area--4 :global(.area-shape) {
       width: 180px;
     }
 
