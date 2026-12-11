@@ -84,6 +84,12 @@ const eventsPage = z.object({
   empty: text,
 });
 
+const legal = z.object({
+  seo: seo.pick({ title: true, description: true }),
+  title: text,
+  updated: text,
+});
+
 const isoDate = z.preprocess(
   (value) => {
     if (value instanceof Date) return value.toISOString().slice(0, 10);
@@ -144,6 +150,11 @@ const aboutPages = defineCollection({
   schema: about,
 });
 
+const legalPages = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/legal' }),
+  schema: legal,
+});
+
 const site = defineCollection({
   loader: glob({ pattern: '*.yml', base: './src/content/site' }),
   schema: z.object({
@@ -176,6 +187,7 @@ const site = defineCollection({
       focuswatch: text,
       linkedin: text,
       website: text,
+      privacy: text,
       license: text,
     }),
     notFound: z.object({ seoTitle: text, title: text, text, link: text }),
@@ -198,4 +210,4 @@ const team = defineCollection({
   }),
 });
 
-export const collections = { homePages, aboutPages, eventsPages, events, site, team };
+export const collections = { homePages, aboutPages, eventsPages, legalPages, events, site, team };

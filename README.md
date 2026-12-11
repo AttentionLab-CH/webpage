@@ -6,6 +6,7 @@ The public website of Verein AttentionLab. Two pages, German and English, built 
 | --- | --- | --- |
 | Home | `/` | `/en/` |
 | About | `/ueber-uns/` | `/en/about/` |
+| Privacy | `/datenschutz/` | `/en/privacy/` |
 
 ## Run it locally
 
@@ -27,6 +28,7 @@ All visible text lives in `src/content/`:
 | `pages/home-de.yml`, `pages/home-en.yml` | Home page, every section |
 | `pages/about-de.yml`, `pages/about-en.yml` | About page, every section |
 | `pages/events-de.yml`, `pages/events-en.yml` | Events overview page: title, intro, empty and past-events texts |
+| `legal/privacy-de.md`, `legal/privacy-en.md` | Privacy policy (`/datenschutz/`, `/en/privacy/`), linked in the footer |
 | `events/*.yml` | One file per event, German and English in the same file. The file name is the web address (`/veranstaltungen/<file>/`, `/en/events/<file>/`) |
 | `team/*.yml` | One file per person: name, role DE and EN, optional LinkedIn link, photo, optional email, order |
 | `site/de.yml`, `site/en.yml` | Navigation, footer, 404 page |

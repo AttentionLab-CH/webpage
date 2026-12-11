@@ -1,0 +1,67 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { getPrivacy } from '../lib/content';
+import type { Locale } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const entry = await getPrivacy(locale);
+const page = entry.data;
+const { Content } = await render(entry);
+const updatedLabel = locale === 'de' ? 'Stand' : 'Last updated';
+---
+
+<Base locale={locale} route="privacy" title={page.seo.title} description={page.seo.description}>
+  <article class="container legal" aria-labelledby="legal-title">
+    <header class="stack-16">
+      <h1 class="h1" id="legal-title">{page.title}</h1>
+      <p class="small">{updatedLabel}: {page.updated}</p>
+    </header>
+    <div class="legal-body measure stack">
+      <Content />
+    </div>
+  </article>
+</Base>
+
+<style>
+  .legal {
+    padding-block: var(--space-64) 0;
+  }
+
+  .legal-body {
+    margin-block-start: var(--space-48);
+  }
+
+  .legal-body :global(h2) {
+    margin-block-start: var(--space-48);
+    font-size: var(--type-h3-fluid);
+    font-weight: 700;
+    line-height: var(--type-h3-line);
+    letter-spacing: var(--type-h3-tracking);
+  }
+
+  .legal-body :global(h2 + *) {
+    margin-block-start: var(--space-16);
+  }
+
+  .legal-body :global(ul),
+  .legal-body :global(ol) {
+    padding-inline-start: 1.25em;
+  }
+
+  .legal-body :global(ul) {
+    list-style: disc;
+  }
+
+  .legal-body :global(ol) {
+    list-style: decimal;
+  }
+
+  .legal-body :global(a) {
+    overflow-wrap: anywhere;
+  }
+</style>

@@ -11,6 +11,7 @@ export const routes = {
   home: { de: withBase('/'), en: withBase('/en/') },
   about: { de: withBase('/ueber-uns/'), en: withBase('/en/about/') },
   events: { de: withBase('/veranstaltungen/'), en: withBase('/en/events/') },
+  privacy: { de: withBase('/datenschutz/'), en: withBase('/en/privacy/') },
 } as const;
 
 export type RouteKey = keyof typeof routes;
