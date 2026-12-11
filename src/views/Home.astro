@@ -311,8 +311,15 @@ const screens = page.focuswatch.screens.map((screen) => ({ ...screen, src: resol
       width: 180px;
     }
 
+    .area--1 .h3 {
+      font-size: clamp(32px, 22px + 1.5vw, 40px);
+      letter-spacing: var(--type-h1-tracking);
+      width: max-content;
+      max-width: 100%;
+    }
+
     .area--1 .area-text {
-      max-width: 20em;
+      max-width: 24em;
     }
   }
 
