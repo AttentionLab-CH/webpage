@@ -11,14 +11,14 @@ areas:
   title: Was wir tun
   lead: Vier Bereiche, die einander stärken.
   items:
+    - name: Network & Academy
+      text: Anlässe, Weiterbildungen für Fachpersonen und eine Übersicht über digitale Hilfen.
     - name: Living Lab
       text: Menschen mit ADHS, Familien und Fachpersonen testen neue Hilfen im Alltag.
     - name: AttentionLab Reviewed
       text: Wir prüfen bestehende Hilfen auf Evidenz, Sicherheit und Datenschutz und veröffentlichen die Ergebnisse.
     - name: R&D Studio
       text: Wir bauen Hilfen, die noch fehlen. Die erste ist FocusWatch.
-    - name: Network & Academy
-      text: Anlässe, Weiterbildungen für Fachpersonen und eine Übersicht über digitale Hilfen.
 statement:
   title: Menschen mit Aufmerksam­keits­schwierig­keiten und ihr Umfeld bekommen Unterstützung durch digitale Hilfen, denen sie vertrauen können.
   highlight: vertrauen

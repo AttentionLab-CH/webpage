@@ -11,14 +11,14 @@ areas:
   title: What we do
   lead: Four areas that support each other.
   items:
+    - name: Network & Academy
+      text: Events, training for professionals and an overview of digital tools.
     - name: Living Lab
       text: People with ADHD, families and professionals test new tools in everyday life.
     - name: AttentionLab Reviewed
       text: We review existing tools for evidence, safety and privacy and publish the results.
     - name: R&D Studio
       text: We build tools that are missing. The first one is FocusWatch.
-    - name: Network & Academy
-      text: Events, training for professionals and an overview of digital tools.
 statement:
   title: People with attention challenges and those around them get support from digital tools they can trust.
   highlight: trust
