@@ -1,0 +1,228 @@
+---
+import Base from '../layouts/Base.astro';
+import Headline from '../components/Headline.astro';
+import { getSupport, resolveImage } from '../lib/content';
+import { joinAnchor, otherAnchor, routes, type Locale } from '../lib/i18n';
+import { settings } from '../lib/settings';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const page = await getSupport(locale);
+const urgentAnchor = locale === 'de' ? 'dringend' : 'urgent';
+const startTones = ['lime', 'sun', 'sage'] as const;
+const targets = {
+  email: `mailto:${settings.contactEmail}`,
+  events: routes.events[locale],
+  focuswatch: settings.focuswatchUrl,
+  join: `${routes.home[locale]}#${joinAnchor}`,
+};
+const tel = (phone: string) => `tel:${phone.replace(/\s+/g, '')}`;
+---
+
+<Base
+  locale={locale}
+  route="support"
+  title={page.seo.title}
+  description={page.seo.description}
+  image={page.seo.image ? resolveImage(page.seo.image) : undefined}
+  imageAlt={page.seo.imageAlt}
+>
+  <section class="container" aria-labelledby="support-title">
+    <div class="intro on-dark stack">
+      <Headline title={page.hero.title} highlight={page.hero.highlight} class="h1" id="support-title" />
+      <p class="lead">{page.hero.lead}</p>
+    </div>
+  </section>
+
+  <section class="section container" aria-labelledby="start-title">
+    <h2 class="h2" id="start-title">{page.start.title}</h2>
+    <ul class="starts">
+      {page.start.items.map((item, index) => (
+        <li class:list={['start', `start--${startTones[index % startTones.length]}`]}>
+          <h3 class="h3">{item.title}</h3>
+          <p>{item.text}</p>
+          <p class="card-link"><a href={targets[item.target]}>{item.link}<span class="visually-hidden">: {item.title}</span></a></p>
+        </li>
+      ))}
+    </ul>
+    <p class="measure note">{page.start.note}</p>
+  </section>
+
+  <section class="section container" id={otherAnchor[locale]} aria-labelledby="other-title">
+    <div class="stack-16">
+      <h2 class="h2" id="other-title">{page.other.title}</h2>
+      <p class="measure">{page.other.text}</p>
+    </div>
+    <ul class="topics">
+      {page.other.items.map((item) => (
+        <li class="topic">
+          <h3 class="topic-title">{item.title}</h3>
+          <p>{item.text}</p>
+          <ul class="card-link">
+            {item.links.map((link) => <li><a href={link.url}>{link.label}</a></li>)}
+          </ul>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section container" id={urgentAnchor} aria-labelledby="urgent-title">
+    <div class="urgent">
+      <div class="stack-16">
+        <h2 class="h2" id="urgent-title">{page.urgent.title}</h2>
+        <p>{page.urgent.text}</p>
+      </div>
+      <ul class="contacts">
+        {page.urgent.contacts.map((contact) => (
+          <li class="contact">
+            <h3 class="contact-audience">{contact.audience}</h3>
+            <a class="contact-phone" href={tel(contact.phone)}>{contact.phone}</a>
+            <p><a href={contact.url}>{contact.name}</a></p>
+            {contact.note && <p>{contact.note}</p>}
+          </li>
+        ))}
+      </ul>
+      <p class="emergency">
+        {page.urgent.emergency}: <a href={tel(page.urgent.emergencyPhone)}>{page.urgent.emergencyPhone}</a>
+      </p>
+    </div>
+  </section>
+
+  <div class="container">
+    <p class="small checked">
+      {page.checked.label}: {page.checked.date}. <a href={`mailto:${settings.contactEmail}`}>{page.checked.text}</a>
+    </p>
+  </div>
+</Base>
+
+<style>
+  .intro {
+    margin-block-start: var(--space-8);
+    padding: var(--block-pad);
+    border-radius: var(--radius-xl);
+    background: var(--block-dark);
+  }
+
+  .intro > :global(*) {
+    max-width: 760px;
+  }
+
+  .starts,
+  .topics {
+    display: grid;
+    gap: var(--space-16);
+    margin-block-start: var(--space-32);
+  }
+
+  .start,
+  .topic {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    padding: var(--space-32);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+  }
+
+  .start--lime {
+    background: var(--color-lime);
+  }
+
+  .start--sun {
+    background: var(--color-sun);
+  }
+
+  .start--sage {
+    background: var(--block-sage);
+  }
+
+  .note {
+    margin-block-start: var(--space-24);
+  }
+
+  .topic-title {
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .card-link {
+    margin-block-start: auto;
+  }
+
+  .card-link a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--heading);
+    font-weight: 600;
+  }
+
+  .urgent {
+    display: grid;
+    gap: var(--space-32);
+    padding: var(--block-pad);
+    border-radius: var(--radius-xl);
+    background: var(--color-sun-tint);
+  }
+
+  .contacts {
+    display: grid;
+    gap: var(--space-24);
+  }
+
+  .contact-audience {
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .contact-phone {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    color: var(--heading);
+    font-size: var(--type-h2-fluid);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .emergency {
+    font-weight: 600;
+  }
+
+  .emergency a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: var(--space-4);
+  }
+
+  .checked {
+    margin-block-start: var(--space-32);
+  }
+
+  @media (min-width: 720px) {
+    .starts,
+    .topics {
+      gap: var(--space-24);
+    }
+
+    .topics {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .contacts {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 900px) {
+    .starts {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

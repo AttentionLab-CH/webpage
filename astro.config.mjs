@@ -10,6 +10,7 @@ const prefix = base.replace(/\/+$/, '');
 
 const sections = [
   { de: '/veranstaltungen/', en: '/en/events/' },
+  { de: '/hilfen-testen/', en: '/en/try-tools/' },
   { de: '/ueber-uns/', en: '/en/about/' },
   { de: '/datenschutz/', en: '/en/privacy/' },
 ].map((pair) => ({ de: `${prefix}${pair.de}`, en: `${prefix}${pair.en}` }));

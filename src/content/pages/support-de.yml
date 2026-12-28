@@ -1,0 +1,69 @@
+seo:
+  title: Digitale Hilfen testen · AttentionLab
+  description: Teste mit AttentionLab digitale Hilfen für den Alltag mit Aufmerksamkeitsschwierigkeiten. Und finde die richtige Stelle, wenn du Beratung oder Therapie brauchst.
+hero:
+  title: Teste digitale Hilfen mit uns.
+  highlight: Teste
+  lead: Für Menschen mit Aufmerksamkeitsschwierigkeiten und ihre Familien. Probier mit uns aus, was im Alltag wirklich hilft.
+start:
+  title: So kannst du anfangen
+  items:
+    - title: FocusWatch testen
+      text: Unsere App für die Apple Watch soll Kindern mit ADHS beim Anfangen, Dranbleiben und Organisieren helfen. Ob das im Alltag klappt, testen wir gerade mit Familien.
+      link: Schreib uns
+      target: email
+    - title: Uns kennenlernen
+      text: Komm an eine Veranstaltung, probier unsere Werkzeuge aus, stell Fragen und tausch dich mit anderen Familien aus.
+      link: Zu den Veranstaltungen
+      target: events
+    - title: Sagen, was fehlt
+      text: Was hilft euch im Alltag, was fehlt? Deine Erfahrung zeigt uns, welche Hilfen es noch braucht.
+      link: Schreib uns
+      target: email
+  note: Digitale Hilfen ersetzen keine Therapie und keine Medikation. Bitte schick uns keine Diagnosen oder Berichte.
+other:
+  title: Du brauchst etwas anderes?
+  text: Beratung, Abklärung und Therapie bieten wir nicht an. Dafür gibt es diese Stellen.
+  items:
+    - title: Ich habe Fragen zu ADHS oder möchte mich austauschen
+      text: elpos berät Menschen mit ADHS und ihre Angehörigen kostenlos und bietet Gesprächsgruppen an.
+      links:
+        - label: Zu elpos Schweiz
+          url: https://elpos.ch/
+    - title: Ich suche eine Abklärung oder Therapie
+      text: Sprich zuerst mit deiner Kinderarztpraxis oder Hausarztpraxis. Fachpersonen in deinem Kanton findest du in der Suche der Schweizerischen Fachgesellschaft ADHS.
+      links:
+        - label: Zur Fachpersonensuche
+          url: https://www.sfg-adhs.ch/sfg-adhs-fachpersonensuche/
+    - title: Mein Kind hat Schwierigkeiten in der Schule
+      text: Sprich mit der Lehrperson oder mit dem Schulpsychologischen Dienst in deinem Kanton. Im Kanton Zürich ist er für Eltern kostenlos.
+      links:
+        - label: Schulpsychologie im Kanton Zürich
+          url: https://www.zh.ch/de/bildung/schulen/volksschule/volksschule-besonderer-bildungsbedarf/schulpsychologie.html
+    - title: Ich bin erwachsen und habe ADHS oder vermute es
+      text: adhs20+ informiert und berät Erwachsene mit ADHS und ihre Angehörigen.
+      links:
+        - label: Zu adhs20+
+          url: https://adhs20plus.ch/
+urgent:
+  title: Es ist gerade alles zu viel
+  text: Hier hört dir jemand zu, rund um die Uhr.
+  contacts:
+    - audience: Eltern
+      name: Pro Juventute Elternberatung
+      phone: 058 261 61 61
+      url: https://www.projuventute.ch/de/elternberatung
+    - audience: Kinder und Jugendliche
+      name: Beratung + Hilfe 147
+      phone: '147'
+      url: https://www.147.ch/
+    - audience: Erwachsene
+      name: Die Dargebotene Hand
+      phone: '143'
+      url: https://www.143.ch/
+  emergency: Bei Lebensgefahr
+  emergencyPhone: '144'
+checked:
+  label: Angaben zuletzt geprüft
+  date: 27. Dezember 2026
+  text: Ein Link stimmt nicht mehr? Schreib uns.

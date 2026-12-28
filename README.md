@@ -1,11 +1,12 @@
 # AttentionLab website
 
-The public website of Verein AttentionLab. Two pages, German and English, built with [Astro](https://astro.build) as a fully static site. Content is edited with [Pages CMS](https://pagescms.org) and stored as YAML and JSON in this repository. Hosting: GitHub Pages, at https://attentionlab-ch.github.io/webpage/ until a custom domain is set.
+The public website of Verein AttentionLab. A small site, German and English, built with [Astro](https://astro.build) as a fully static site. Content is edited with [Pages CMS](https://pagescms.org) and stored as YAML and JSON in this repository. Hosting: GitHub Pages, at https://attentionlab-ch.github.io/webpage/ until a custom domain is set.
 
 | Page | German | English |
 | --- | --- | --- |
 | Home | `/` | `/en/` |
 | About | `/ueber-uns/` | `/en/about/` |
+| Test tools | `/hilfen-testen/` | `/en/try-tools/` |
 | Privacy | `/datenschutz/` | `/en/privacy/` |
 
 ## Run it locally
@@ -27,6 +28,7 @@ All visible text lives in `src/content/`:
 | --- | --- |
 | `pages/home-de.yml`, `pages/home-en.yml` | Home page, every section |
 | `pages/about-de.yml`, `pages/about-en.yml` | About page, every section |
+| `pages/support-de.yml`, `pages/support-en.yml` | Test tools page: ways to test with us, then other services, phone numbers and the date they were last checked |
 | `pages/events-de.yml`, `pages/events-en.yml` | Events overview page: title, intro, empty and past-events texts |
 | `legal/privacy-de.md`, `legal/privacy-en.md` | Privacy policy (`/datenschutz/`, `/en/privacy/`), linked in the footer |
 | `events/*.yml` | One file per event, German and English in the same file. The file name is the web address (`/veranstaltungen/<file>/`, `/en/events/<file>/`) |

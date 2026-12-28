@@ -22,6 +22,7 @@ const home = z.object({
   seo,
   hero: headline.extend({
     button: text,
+    supportButton: text,
     graphicLabel: text,
   }),
   areas: z.object({
@@ -48,6 +49,7 @@ const home = z.object({
     title: text,
     text,
     groups: z.array(z.object({ title: text, text })).min(1).max(6),
+    other: z.object({ text, link: text, note: text }),
     button: text,
   }),
 });
@@ -82,6 +84,38 @@ const eventsPage = z.object({
   hero: headline,
   pastTitle: text,
   empty: text,
+});
+
+const support = z.object({
+  seo,
+  hero: headline,
+  start: z.object({
+    title: text,
+    items: z
+      .array(z.object({ title: text, text, link: text, target: z.enum(['email', 'events', 'focuswatch', 'join']) }))
+      .min(1)
+      .max(6),
+    note: text,
+  }),
+  other: z.object({
+    title: text,
+    text,
+    items: z
+      .array(z.object({ title: text, text, links: z.array(z.object({ label: text, url: z.url() })).min(1).max(4) }))
+      .min(1)
+      .max(8),
+  }),
+  urgent: z.object({
+    title: text,
+    text,
+    contacts: z
+      .array(z.object({ audience: text, name: text, phone: text, note: optionalText, url: z.url() }))
+      .min(1)
+      .max(6),
+    emergency: text,
+    emergencyPhone: text,
+  }),
+  checked: z.object({ label: text, date: text, text }),
 });
 
 const legal = z.object({
@@ -150,6 +184,11 @@ const aboutPages = defineCollection({
   schema: about,
 });
 
+const supportPages = defineCollection({
+  loader: glob({ pattern: 'support-*.yml', base: './src/content/pages' }),
+  schema: support,
+});
+
 const legalPages = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/legal' }),
   schema: legal,
@@ -160,7 +199,7 @@ const site = defineCollection({
   schema: z.object({
     skipLink: text,
     logoLabel: text,
-    nav: z.object({ label: text, about: text, events: text, join: text, open: text, close: text }),
+    nav: z.object({ label: text, about: text, events: text, support: text, other: text, join: text, open: text, close: text }),
     events: z.object({
       dateTba: text,
       tbaLabel: text,
@@ -210,4 +249,4 @@ const team = defineCollection({
   }),
 });
 
-export const collections = { homePages, aboutPages, eventsPages, legalPages, events, site, team };
+export const collections = { homePages, aboutPages, supportPages, eventsPages, legalPages, events, site, team };
