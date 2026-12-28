@@ -6,6 +6,7 @@ hero:
   highlight: Alltag
   lead: Ein gemeinnütziger Verein aus der Schweiz für Familien, Fachpersonen und Forschung.
   button: Mitmachen
+  helpButton: Hilfe finden
   graphicLabel: Grafik aus den Teilen des Buchstabens a auf einem Raster aus Quadraten
 areas:
   title: Was wir tun
@@ -50,4 +51,8 @@ join:
       text: Lehrpersonen und Schulpsychologie prüfen mit uns, was im Unterricht funktioniert.
     - title: Stiftungen und Partner
       text: Ihr helft, dass gute Hilfen nicht mit dem Projekt enden.
+  help:
+    text: Du suchst Hilfe für dich oder dein Kind? Wir beraten nicht selbst, zeigen dir aber, wer weiterhilft.
+    link: Hilfe finden
+    note: Bitte schick uns keine Diagnosen oder Berichte.
   button: Schreib uns

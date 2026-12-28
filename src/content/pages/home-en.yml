@@ -6,6 +6,7 @@ hero:
   highlight: attention
   lead: A Swiss non-profit for families, professionals and researchers.
   button: Join us
+  helpButton: Find help
   graphicLabel: Graphic made from the parts of the letter a on a grid of squares
 areas:
   title: What we do
@@ -50,4 +51,8 @@ join:
       text: Teachers and school psychologists check with us what works in class.
     - title: Foundations and partners
       text: You help make sure good tools do not end with the project.
+  help:
+    text: Are you looking for help for yourself or your child? We do not give advice ourselves, but we can show you who does.
+    link: Find help
+    note: Please do not send us diagnoses or reports.
   button: Write to us

@@ -55,7 +55,8 @@ components:
     - {name: title, component: headline}
     - {name: highlight, component: highlight}
     - {name: lead, label: Satz unter dem Titel, type: text, required: true}
-    - {name: button, label: Text auf dem Knopf, type: string, required: true}
+    - {name: button, label: Text auf dem Knopf «Mitmachen», type: string, required: true}
+    - {name: helpButton, label: Text auf dem Knopf «Hilfe finden», type: string, required: true}
     - {name: graphicLabel, label: Beschreibung der Grafik, type: string, required: true, description: Für Screenreader. Beschreibt das bewegte Raster.}
   home_areas:
     label: Vier Bereiche
@@ -134,7 +135,84 @@ components:
       fields:
       - {name: title, label: Gruppe, type: string, required: true}
       - {name: text, label: Ein Satz, type: text, required: true}
+    - name: help
+      label: Hinweis für Hilfesuchende
+      type: object
+      fields:
+      - {name: text, label: Text, type: text, required: true}
+      - {name: link, label: Link zur Seite «Hilfe finden», type: string, required: true}
+      - {name: note, label: Bitte zu Gesundheitsdaten, type: string, required: true}
     - {name: button, label: Text auf dem Knopf, type: string, required: true, description: Der Knopf öffnet eine E-Mail an die Kontaktadresse aus den Einstellungen.}
+  help_hero:
+    label: Einstieg
+    type: object
+    fields:
+    - {name: title, component: headline}
+    - {name: highlight, component: highlight}
+    - {name: lead, label: Text unter dem Titel, type: text, required: true}
+    - {name: urgentLink, label: Knopf zu den Notfallnummern, type: string, required: true}
+  help_topics:
+    label: Themen
+    type: object
+    fields:
+    - {name: title, label: Titel, type: string, required: true}
+    - name: items
+      label: Themen
+      type: object
+      list:
+        min: 1
+        max: 8
+        collapsible:
+          collapsed: true
+          summary: '{fields.title}'
+      fields:
+      - {name: title, label: Anliegen, type: string, required: true}
+      - {name: text, label: Text, type: text, required: true}
+      - name: links
+        label: Links
+        type: object
+        list: {min: 1, max: 4}
+        fields:
+        - {name: label, label: Linktext, type: string, required: true}
+        - {name: url, label: Adresse, type: string, required: true, description: 'Ganze Adresse mit https://.'}
+  help_urgent:
+    label: Wenn es dringend ist
+    type: object
+    fields:
+    - {name: title, label: Titel, type: string, required: true}
+    - {name: text, label: Text, type: text, required: true}
+    - name: contacts
+      label: Telefonnummern
+      type: object
+      list:
+        min: 1
+        max: 6
+        collapsible:
+          collapsed: true
+          summary: '{fields.name}'
+      fields:
+      - {name: audience, label: Für wen, type: string, required: true}
+      - {name: name, label: Name der Stelle, type: string, required: true}
+      - {name: phone, label: Telefonnummer, type: string, required: true}
+      - {name: note, label: Zusatz, type: string, description: Optional.}
+      - {name: url, label: Adresse der Website, type: string, required: true, description: 'Ganze Adresse mit https://.'}
+    - {name: emergency, label: Text vor der Notrufnummer, type: string, required: true}
+    - {name: emergencyPhone, label: Notrufnummer, type: string, required: true}
+  help_tools:
+    label: Digitale Hilfen ausprobieren
+    type: object
+    fields:
+    - {name: title, label: Titel, type: string, required: true}
+    - {name: text, label: Text, type: text, required: true}
+    - {name: eventsButton, label: Knopf zu den Veranstaltungen, type: string, required: true}
+    - {name: joinButton, label: Knopf zu «Mitmachen», type: string, required: true}
+  help_checked:
+    label: Zuletzt geprüft
+    type: object
+    fields:
+    - {name: label, label: Text vor dem Datum, type: string, required: true}
+    - {name: date, label: Datum, type: string, required: true, description: 'Nach jeder Prüfung aller Links und Nummern anpassen, auch in der anderen Sprache.'}
+    - {name: text, label: Link zur E-Mail, type: string, required: true}
   about_hero:
     label: Einstieg
     type: object
@@ -199,6 +277,7 @@ components:
     - {name: label, label: Name der Navigation (für Screenreader), type: string, required: true}
     - {name: about, label: Link «Über uns», type: string, required: true}
     - {name: events, label: Link «Veranstaltungen», type: string, required: true}
+    - {name: help, label: Link «Hilfe finden», type: string, required: true}
     - {name: join, label: Link «Mitmachen», type: string, required: true}
     - {name: open, label: Knopf «Menü öffnen» (für Screenreader), type: string, required: true}
     - {name: close, label: Knopf «Menü schliessen» (für Screenreader), type: string, required: true}
@@ -298,6 +377,26 @@ content:
     format: yaml
     operations: {delete: false}
     fields: *id002
+  - name: help-de
+    label: Hilfe finden (Deutsch)
+    type: file
+    path: src/content/pages/help-de.yml
+    format: yaml
+    operations: {delete: false}
+    fields: &id_help
+    - {name: seo, component: seo}
+    - {name: hero, component: help_hero}
+    - {name: topics, component: help_topics}
+    - {name: urgent, component: help_urgent}
+    - {name: tools, component: help_tools}
+    - {name: checked, component: help_checked}
+  - name: help-en
+    label: Hilfe finden (Englisch)
+    type: file
+    path: src/content/pages/help-en.yml
+    format: yaml
+    operations: {delete: false}
+    fields: *id_help
   - name: events-de
     label: Veranstaltungen (Deutsch)
     type: file

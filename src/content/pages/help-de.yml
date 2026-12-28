@@ -1,0 +1,58 @@
+seo:
+  title: Hilfe finden bei ADHS · AttentionLab
+  description: Wer hilft bei ADHS und Aufmerksamkeitsschwierigkeiten in der Schweiz? Beratung, Abklärung, Schule und Unterstützung, wenn es dringend ist.
+hero:
+  title: Hier findest du Hilfe bei ADHS und Aufmerksam­keits­schwierig­keiten.
+  highlight: Hilfe
+  lead: AttentionLab entwickelt und testet digitale Hilfen. Wir bieten keine Beratung, Abklärung oder Therapie an. Diese Stellen sind dafür da.
+  urgentLink: Es ist dringend
+topics:
+  title: Was suchst du?
+  items:
+    - title: Ich habe Fragen zu ADHS oder möchte mich austauschen
+      text: elpos berät Menschen mit ADHS und ihre Angehörigen kostenlos und bietet Gesprächsgruppen an.
+      links:
+        - label: Zu elpos Schweiz
+          url: https://elpos.ch/
+    - title: Ich suche eine Abklärung oder Therapie
+      text: Sprich zuerst mit deiner Kinderarztpraxis oder Hausarztpraxis. Fachpersonen in deinem Kanton findest du in der Suche der Schweizerischen Fachgesellschaft ADHS.
+      links:
+        - label: Zur Fachpersonensuche
+          url: https://www.sfg-adhs.ch/sfg-adhs-fachpersonensuche/
+    - title: Mein Kind hat Schwierigkeiten in der Schule
+      text: Sprich mit der Lehrperson oder mit dem Schulpsychologischen Dienst in deinem Kanton. Im Kanton Zürich ist er für Eltern kostenlos.
+      links:
+        - label: Schulpsychologie im Kanton Zürich
+          url: https://www.zh.ch/de/bildung/schulen/volksschule/volksschule-besonderer-bildungsbedarf/schulpsychologie.html
+    - title: Ich bin erwachsen und habe ADHS oder vermute es
+      text: adhs20+ informiert und berät Erwachsene mit ADHS und ihre Angehörigen.
+      links:
+        - label: Zu adhs20+
+          url: https://adhs20plus.ch/
+urgent:
+  title: Es ist gerade alles zu viel
+  text: Hier hört dir jemand zu, rund um die Uhr.
+  contacts:
+    - audience: Eltern
+      name: Pro Juventute Elternberatung
+      phone: 058 261 61 61
+      url: https://www.projuventute.ch/de/elternberatung
+    - audience: Kinder und Jugendliche
+      name: Beratung + Hilfe 147
+      phone: '147'
+      url: https://www.147.ch/
+    - audience: Erwachsene
+      name: Die Dargebotene Hand
+      phone: '143'
+      url: https://www.143.ch/
+  emergency: Bei Lebensgefahr
+  emergencyPhone: '144'
+tools:
+  title: Du möchtest digitale Hilfen ausprobieren?
+  text: Komm an eine Veranstaltung oder teste mit uns. Das ersetzt keine Therapie.
+  eventsButton: Veranstaltungen
+  joinButton: Mitmachen
+checked:
+  label: Angaben zuletzt geprüft
+  date: 27. Dezember 2026
+  text: Ein Link stimmt nicht mehr? Schreib uns.

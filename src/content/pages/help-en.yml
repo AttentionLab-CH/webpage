@@ -1,0 +1,59 @@
+seo:
+  title: Find help with ADHD in Switzerland · AttentionLab
+  description: Who helps with ADHD and attention challenges in Switzerland? Advice, assessment, school and support when it is urgent.
+hero:
+  title: Find help with ADHD and attention challenges.
+  highlight: help
+  lead: AttentionLab develops and tests digital tools. We do not offer advice, assessment or therapy. These services do.
+  urgentLink: It is urgent
+topics:
+  title: What are you looking for?
+  items:
+    - title: I have questions about ADHD or want to talk to others
+      text: elpos advises people with ADHD and their relatives free of charge and runs support groups. The website is in German and French.
+      links:
+        - label: Go to elpos Switzerland
+          url: https://elpos.ch/
+    - title: I am looking for an assessment or therapy
+      text: Talk to your paediatrician or family doctor first. The Swiss professional society for ADHD lists specialists. You can filter by canton and language, including English.
+      links:
+        - label: Search for specialists
+          url: https://www.sfg-adhs.ch/sfg-adhs-fachpersonensuche/
+    - title: My child is struggling at school
+      text: Talk to the teacher or to the school psychology service in your canton. In the canton of Zurich it is free for parents.
+      links:
+        - label: School psychology in the canton of Zurich (German)
+          url: https://www.zh.ch/de/bildung/schulen/volksschule/volksschule-besonderer-bildungsbedarf/schulpsychologie.html
+    - title: I am an adult and have ADHD, or think I might
+      text: adhs20+ informs and advises adults with ADHD and their relatives.
+      links:
+        - label: Go to adhs20+
+          url: https://adhs20plus.ch/
+urgent:
+  title: Everything is too much right now
+  text: Someone is there to listen, day and night.
+  contacts:
+    - audience: Parents
+      name: Pro Juventute parent advice line
+      phone: 058 261 61 61
+      url: https://www.projuventute.ch/de/elternberatung
+    - audience: Children and teenagers
+      name: Pro Juventute 147
+      phone: '147'
+      url: https://www.147.ch/
+    - audience: Adults
+      name: Die Dargebotene Hand
+      phone: '143'
+      note: 'In English: 0800 143 000, 6 to 11 pm'
+      url: https://www.143.ch/
+  emergency: If a life is in danger
+  emergencyPhone: '144'
+tools:
+  title: Do you want to try digital tools?
+  text: Come to an event or test with us. This does not replace therapy.
+  eventsButton: Events
+  joinButton: Join us
+checked:
+  label: Details last checked
+  date: 27 December 2026
+  text: Is a link out of date? Write to us.
