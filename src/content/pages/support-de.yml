@@ -1,13 +1,29 @@
 seo:
-  title: Hilfe finden bei ADHS · AttentionLab
-  description: Wer hilft bei ADHS und Aufmerksamkeitsschwierigkeiten in der Schweiz? Beratung, Abklärung, Schule und Unterstützung, wenn es dringend ist.
+  title: Digitale Hilfen testen · AttentionLab
+  description: Teste mit AttentionLab digitale Hilfen für den Alltag mit Aufmerksamkeitsschwierigkeiten. Und finde die richtige Stelle, wenn du Beratung oder Therapie brauchst.
 hero:
-  title: Hier findest du Hilfe bei ADHS und Aufmerksam­keits­schwierig­keiten.
-  highlight: Hilfe
-  lead: AttentionLab entwickelt und testet digitale Hilfen. Wir bieten keine Beratung, Abklärung oder Therapie an. Diese Stellen sind dafür da.
-  urgentLink: Es ist dringend
-topics:
-  title: Was suchst du?
+  title: Teste digitale Hilfen mit uns.
+  highlight: Teste
+  lead: Für Menschen mit Aufmerksamkeitsschwierigkeiten und ihre Familien. Probier mit uns aus, was im Alltag wirklich hilft.
+start:
+  title: So kannst du anfangen
+  items:
+    - title: FocusWatch testen
+      text: Unsere App für die Apple Watch soll Kindern mit ADHS beim Anfangen, Dranbleiben und Organisieren helfen. Ob das im Alltag klappt, testen wir gerade mit Familien.
+      link: Schreib uns
+      target: email
+    - title: Uns kennenlernen
+      text: Komm an eine Veranstaltung, probier unsere Werkzeuge aus, stell Fragen und tausch dich mit anderen Familien aus.
+      link: Zu den Veranstaltungen
+      target: events
+    - title: Sagen, was fehlt
+      text: Was hilft euch im Alltag, was fehlt? Deine Erfahrung zeigt uns, welche Hilfen es noch braucht.
+      link: Schreib uns
+      target: email
+  note: Digitale Hilfen ersetzen keine Therapie und keine Medikation. Bitte schick uns keine Diagnosen oder Berichte.
+other:
+  title: Du brauchst etwas anderes?
+  text: Beratung, Abklärung und Therapie bieten wir nicht an. Dafür gibt es diese Stellen.
   items:
     - title: Ich habe Fragen zu ADHS oder möchte mich austauschen
       text: elpos berät Menschen mit ADHS und ihre Angehörigen kostenlos und bietet Gesprächsgruppen an.
@@ -47,11 +63,6 @@ urgent:
       url: https://www.143.ch/
   emergency: Bei Lebensgefahr
   emergencyPhone: '144'
-tools:
-  title: Du möchtest digitale Hilfen ausprobieren?
-  text: Komm an eine Veranstaltung oder teste mit uns. Das ersetzt keine Therapie.
-  eventsButton: Veranstaltungen
-  joinButton: Mitmachen
 checked:
   label: Angaben zuletzt geprüft
   date: 27. Dezember 2026

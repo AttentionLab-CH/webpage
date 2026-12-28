@@ -56,7 +56,7 @@ components:
     - {name: highlight, component: highlight}
     - {name: lead, label: Satz unter dem Titel, type: text, required: true}
     - {name: button, label: Text auf dem Knopf «Mitmachen», type: string, required: true}
-    - {name: helpButton, label: Text auf dem Knopf «Hilfe finden», type: string, required: true}
+    - {name: supportButton, label: Text auf dem Knopf «Hilfen testen», type: string, required: true}
     - {name: graphicLabel, label: Beschreibung der Grafik, type: string, required: true, description: Für Screenreader. Beschreibt das bewegte Raster.}
   home_areas:
     label: Vier Bereiche
@@ -135,27 +135,56 @@ components:
       fields:
       - {name: title, label: Gruppe, type: string, required: true}
       - {name: text, label: Ein Satz, type: text, required: true}
-    - name: help
-      label: Hinweis für Hilfesuchende
+    - name: other
+      label: Hinweis auf andere Anlaufstellen
       type: object
       fields:
       - {name: text, label: Text, type: text, required: true}
-      - {name: link, label: Link zur Seite «Hilfe finden», type: string, required: true}
+      - {name: link, label: Link zu den Anlaufstellen, type: string, required: true}
       - {name: note, label: Bitte zu Gesundheitsdaten, type: string, required: true}
     - {name: button, label: Text auf dem Knopf, type: string, required: true, description: Der Knopf öffnet eine E-Mail an die Kontaktadresse aus den Einstellungen.}
-  help_hero:
+  support_hero:
     label: Einstieg
     type: object
     fields:
     - {name: title, component: headline}
     - {name: highlight, component: highlight}
     - {name: lead, label: Text unter dem Titel, type: text, required: true}
-    - {name: urgentLink, label: Knopf zu den Notfallnummern, type: string, required: true}
-  help_topics:
-    label: Themen
+  support_start:
+    label: So kannst du anfangen
     type: object
     fields:
     - {name: title, label: Titel, type: string, required: true}
+    - name: items
+      label: Möglichkeiten
+      type: object
+      list:
+        min: 1
+        max: 6
+        collapsible:
+          collapsed: true
+          summary: '{fields.title}'
+      fields:
+      - {name: title, label: Titel, type: string, required: true}
+      - {name: text, label: Text, type: text, required: true}
+      - {name: link, label: Linktext, type: string, required: true}
+      - name: target
+        label: Link führt zu
+        type: select
+        required: true
+        options:
+          values:
+          - {value: email, label: E-Mail an uns}
+          - {value: events, label: Veranstaltungen}
+          - {value: focuswatch, label: focus-watch.com}
+          - {value: join, label: Abschnitt «Mitmachen»}
+    - {name: note, label: Hinweis darunter, type: text, required: true}
+  support_other:
+    label: Andere Anlaufstellen
+    type: object
+    fields:
+    - {name: title, label: Titel, type: string, required: true}
+    - {name: text, label: Text, type: text, required: true}
     - name: items
       label: Themen
       type: object
@@ -175,7 +204,7 @@ components:
         fields:
         - {name: label, label: Linktext, type: string, required: true}
         - {name: url, label: Adresse, type: string, required: true, description: 'Ganze Adresse mit https://.'}
-  help_urgent:
+  support_urgent:
     label: Wenn es dringend ist
     type: object
     fields:
@@ -198,15 +227,7 @@ components:
       - {name: url, label: Adresse der Website, type: string, required: true, description: 'Ganze Adresse mit https://.'}
     - {name: emergency, label: Text vor der Notrufnummer, type: string, required: true}
     - {name: emergencyPhone, label: Notrufnummer, type: string, required: true}
-  help_tools:
-    label: Digitale Hilfen ausprobieren
-    type: object
-    fields:
-    - {name: title, label: Titel, type: string, required: true}
-    - {name: text, label: Text, type: text, required: true}
-    - {name: eventsButton, label: Knopf zu den Veranstaltungen, type: string, required: true}
-    - {name: joinButton, label: Knopf zu «Mitmachen», type: string, required: true}
-  help_checked:
+  support_checked:
     label: Zuletzt geprüft
     type: object
     fields:
@@ -277,7 +298,8 @@ components:
     - {name: label, label: Name der Navigation (für Screenreader), type: string, required: true}
     - {name: about, label: Link «Über uns», type: string, required: true}
     - {name: events, label: Link «Veranstaltungen», type: string, required: true}
-    - {name: help, label: Link «Hilfe finden», type: string, required: true}
+    - {name: support, label: Link «Hilfen testen», type: string, required: true}
+    - {name: other, label: Link «Weitere Anlaufstellen» (Fusszeile), type: string, required: true}
     - {name: join, label: Link «Mitmachen», type: string, required: true}
     - {name: open, label: Knopf «Menü öffnen» (für Screenreader), type: string, required: true}
     - {name: close, label: Knopf «Menü schliessen» (für Screenreader), type: string, required: true}
@@ -377,26 +399,26 @@ content:
     format: yaml
     operations: {delete: false}
     fields: *id002
-  - name: help-de
-    label: Hilfe finden (Deutsch)
+  - name: support-de
+    label: Hilfen testen (Deutsch)
     type: file
-    path: src/content/pages/help-de.yml
+    path: src/content/pages/support-de.yml
     format: yaml
     operations: {delete: false}
-    fields: &id_help
+    fields: &id_support
     - {name: seo, component: seo}
-    - {name: hero, component: help_hero}
-    - {name: topics, component: help_topics}
-    - {name: urgent, component: help_urgent}
-    - {name: tools, component: help_tools}
-    - {name: checked, component: help_checked}
-  - name: help-en
-    label: Hilfe finden (Englisch)
+    - {name: hero, component: support_hero}
+    - {name: start, component: support_start}
+    - {name: other, component: support_other}
+    - {name: urgent, component: support_urgent}
+    - {name: checked, component: support_checked}
+  - name: support-en
+    label: Hilfen testen (Englisch)
     type: file
-    path: src/content/pages/help-en.yml
+    path: src/content/pages/support-en.yml
     format: yaml
     operations: {delete: false}
-    fields: *id_help
+    fields: *id_support
   - name: events-de
     label: Veranstaltungen (Deutsch)
     type: file

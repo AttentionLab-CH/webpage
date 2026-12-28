@@ -1,13 +1,29 @@
 seo:
-  title: Find help with ADHD in Switzerland · AttentionLab
-  description: Who helps with ADHD and attention challenges in Switzerland? Advice, assessment, school and support when it is urgent.
+  title: Test digital tools · AttentionLab
+  description: Test digital tools for everyday life with attention challenges together with AttentionLab. And find the right service if you need advice or therapy.
 hero:
-  title: Find help with ADHD and attention challenges.
-  highlight: help
-  lead: AttentionLab develops and tests digital tools. We do not offer advice, assessment or therapy. These services do.
-  urgentLink: It is urgent
-topics:
-  title: What are you looking for?
+  title: Test digital tools with us.
+  highlight: Test
+  lead: For people with attention challenges and their families. Try out with us what really helps in everyday life.
+start:
+  title: How to get started
+  items:
+    - title: Test FocusWatch
+      text: Our Apple Watch app is made to help children with ADHD get started, stay on task and get organised. We are testing with families whether it works in everyday life.
+      link: Write to us
+      target: email
+    - title: Meet us
+      text: Come to an event, try our tools, ask questions and talk with other families.
+      link: Go to the events
+      target: events
+    - title: Tell us what is missing
+      text: What helps you in everyday life, and what is missing? Your experience shows us which tools are still needed.
+      link: Write to us
+      target: email
+  note: Digital tools do not replace therapy or medication. Please do not send us diagnoses or reports.
+other:
+  title: Do you need something else?
+  text: We do not offer advice, assessment or therapy. These services do.
   items:
     - title: I have questions about ADHD or want to talk to others
       text: elpos advises people with ADHD and their relatives free of charge and runs support groups. The website is in German and French.
@@ -48,11 +64,6 @@ urgent:
       url: https://www.143.ch/
   emergency: If a life is in danger
   emergencyPhone: '144'
-tools:
-  title: Do you want to try digital tools?
-  text: Come to an event or test with us. This does not replace therapy.
-  eventsButton: Events
-  joinButton: Join us
 checked:
   label: Details last checked
   date: 27 December 2026

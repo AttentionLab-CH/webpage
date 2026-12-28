@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import logo from '../assets/brand/lockup-primary.svg';
 import LanguageLink from './LanguageLink.astro';
-import { routes, type Locale } from '../lib/i18n';
+import { otherAnchor, routes, type Locale } from '../lib/i18n';
 import { settings } from '../lib/settings';
 import type { getSite } from '../lib/content';
 
@@ -30,7 +30,8 @@ const { association } = settings;
     </li>
     <li><a href={routes.about[locale]}>{site.nav.about}</a></li>
     <li><a href={routes.events[locale]}>{site.nav.events}</a></li>
-    <li><a href={routes.help[locale]}>{site.nav.help}</a></li>
+    <li><a href={routes.support[locale]}>{site.nav.support}</a></li>
+    <li><a href={`${routes.support[locale]}#${otherAnchor[locale]}`}>{site.nav.other}</a></li>
     <li><a href={routes.privacy[locale]}>{site.footer.privacy}</a></li>
     <li><a href={settings.focuswatchUrl}>{site.footer.focuswatch}</a></li>
     {settings.linkedinUrl && (

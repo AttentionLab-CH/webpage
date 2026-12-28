@@ -12,7 +12,7 @@ import shapeQuarter from '../assets/brand/shape-2-quarter.svg';
 import shapeStem from '../assets/brand/part-05-stem.svg';
 import { getHome, getSite, paragraphs, resolveImage } from '../lib/content';
 import { getEvents } from '../lib/events';
-import { joinAnchor, routes, type Locale } from '../lib/i18n';
+import { joinAnchor, otherAnchor, routes, type Locale } from '../lib/i18n';
 import { settings } from '../lib/settings';
 
 interface Props {
@@ -46,7 +46,7 @@ const screens = page.focuswatch.screens.map((screen) => ({ ...screen, src: resol
       <Headline title={page.hero.title} highlight={page.hero.highlight} class="display" id="hero-title" />
       <p class="lead">{page.hero.lead}</p>
       <p class="hero-actions">
-        <a class="button button--secondary" href={routes.help[locale]}>{page.hero.helpButton}</a>
+        <a class="button button--secondary" href={routes.support[locale]}>{page.hero.supportButton}</a>
         <a class="button button--secondary" href={`#${joinAnchor}`}>{page.hero.button}</a>
       </p>
     </div>
@@ -127,8 +127,8 @@ const screens = page.focuswatch.screens.map((screen) => ({ ...screen, src: resol
             </li>
           ))}
         </ul>
-        <p class="join-help">
-          {page.join.help.text} <a href={routes.help[locale]}>{page.join.help.link}</a>. {page.join.help.note}
+        <p class="join-other">
+          {page.join.other.text} <a href={`${routes.support[locale]}#${otherAnchor[locale]}`}>{page.join.other.link}</a>. {page.join.other.note}
         </p>
         <p class="join-action">
           <a class="button button--secondary" href={`mailto:${settings.contactEmail}`}>{page.join.button}</a>
@@ -447,12 +447,12 @@ const screens = page.focuswatch.screens.map((screen) => ({ ...screen, src: resol
     color: var(--color-lime);
   }
 
-  .join-help {
+  .join-other {
     padding-block-start: var(--space-24);
     border-block-start: 1px solid var(--color-sage);
   }
 
-  .join-help a {
+  .join-other a {
     font-weight: 600;
     color: var(--color-lime);
   }

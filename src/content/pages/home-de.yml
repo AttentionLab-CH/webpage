@@ -2,11 +2,11 @@ seo:
   title: AttentionLab · Digitale Hilfen für den Alltag mit Aufmerksamkeitsschwierigkeiten
   description: AttentionLab ist ein gemeinnütziger Verein aus der Schweiz. Wir entwickeln und testen digitale Hilfen für Menschen mit Aufmerksamkeitsschwierigkeiten, gemeinsam mit Familien, Fachpersonen und Forschung.
 hero:
-  title: Ein neues Zuhause für den Alltag, wenn Aufmerksam­keit schwerfällt.
-  highlight: Alltag
-  lead: Ein gemeinnütziger Verein aus der Schweiz für Familien, Fachpersonen und Forschung.
+  title: Digitale Hilfen für den Alltag, wenn Aufmerksam­keit schwerfällt.
+  highlight: Digitale
+  lead: Wir finden, testen und entwickeln sie gemeinsam mit Familien, Fachpersonen und Forschung. Ein gemeinnütziger Verein aus der Schweiz.
   button: Mitmachen
-  helpButton: Hilfe finden
+  supportButton: Hilfen testen
   graphicLabel: Grafik aus den Teilen des Buchstabens a auf einem Raster aus Quadraten
 areas:
   title: Was wir tun
@@ -51,8 +51,8 @@ join:
       text: Lehrpersonen und Schulpsychologie prüfen mit uns, was im Unterricht funktioniert.
     - title: Stiftungen und Partner
       text: Ihr helft, dass gute Hilfen nicht mit dem Projekt enden.
-  help:
-    text: Du suchst Hilfe für dich oder dein Kind? Wir beraten nicht selbst, zeigen dir aber, wer weiterhilft.
-    link: Hilfe finden
+  other:
+    text: Du suchst Beratung, Abklärung oder Therapie? Das bieten wir nicht an, aber andere sind dafür da.
+    link: Zu den Anlaufstellen
     note: Bitte schick uns keine Diagnosen oder Berichte.
   button: Schreib uns

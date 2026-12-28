@@ -16,7 +16,7 @@ interface Props {
 const { locale, route, site, languageHref, isSubpage = false } = Astro.props;
 const home = routes.home[locale];
 const about = routes.about[locale];
-const help = routes.help[locale];
+const support = routes.support[locale];
 const events = routes.events[locale];
 const current = (key: RouteKey) => (route === key ? (isSubpage ? 'true' : 'page') : undefined);
 ---
@@ -42,7 +42,7 @@ const current = (key: RouteKey) => (route === key ? (isSubpage ? 'true' : 'page'
       <ul class="nav-list">
         <li><a href={about} aria-current={current('about')}>{site.nav.about}</a></li>
         <li><a href={events} aria-current={current('events')}>{site.nav.events}</a></li>
-        <li><a href={help} aria-current={current('help')}>{site.nav.help}</a></li>
+        <li><a href={support} aria-current={current('support')}>{site.nav.support}</a></li>
         <li><a href={`${home}#${joinAnchor}`}>{site.nav.join}</a></li>
         <li class="nav-lang">
           <LanguageLink locale={locale} href={languageHref} label={site.languageLink.label} />

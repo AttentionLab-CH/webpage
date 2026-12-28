@@ -6,7 +6,7 @@ The public website of Verein AttentionLab. A small site, German and English, bui
 | --- | --- | --- |
 | Home | `/` | `/en/` |
 | About | `/ueber-uns/` | `/en/about/` |
-| Find help | `/hilfe-finden/` | `/en/find-help/` |
+| Test tools | `/hilfen-testen/` | `/en/try-tools/` |
 | Privacy | `/datenschutz/` | `/en/privacy/` |
 
 ## Run it locally
@@ -28,7 +28,7 @@ All visible text lives in `src/content/`:
 | --- | --- |
 | `pages/home-de.yml`, `pages/home-en.yml` | Home page, every section |
 | `pages/about-de.yml`, `pages/about-en.yml` | About page, every section |
-| `pages/help-de.yml`, `pages/help-en.yml` | Find help page: services, phone numbers and the date they were last checked |
+| `pages/support-de.yml`, `pages/support-en.yml` | Test tools page: ways to test with us, then other services, phone numbers and the date they were last checked |
 | `pages/events-de.yml`, `pages/events-en.yml` | Events overview page: title, intro, empty and past-events texts |
 | `legal/privacy-de.md`, `legal/privacy-en.md` | Privacy policy (`/datenschutz/`, `/en/privacy/`), linked in the footer |
 | `events/*.yml` | One file per event, German and English in the same file. The file name is the web address (`/veranstaltungen/<file>/`, `/en/events/<file>/`) |

@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Headline from '../components/Headline.astro';
-import { getHelp, resolveImage } from '../lib/content';
-import { joinAnchor, routes, type Locale } from '../lib/i18n';
+import { getSupport, resolveImage } from '../lib/content';
+import { joinAnchor, otherAnchor, routes, type Locale } from '../lib/i18n';
 import { settings } from '../lib/settings';
 
 interface Props {
@@ -10,35 +10,58 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-const page = await getHelp(locale);
+const page = await getSupport(locale);
 const urgentAnchor = locale === 'de' ? 'dringend' : 'urgent';
+const startTones = ['lime', 'sun', 'sage'] as const;
+const targets = {
+  email: `mailto:${settings.contactEmail}`,
+  events: routes.events[locale],
+  focuswatch: settings.focuswatchUrl,
+  join: `${routes.home[locale]}#${joinAnchor}`,
+};
 const tel = (phone: string) => `tel:${phone.replace(/\s+/g, '')}`;
 ---
 
 <Base
   locale={locale}
-  route="help"
+  route="support"
   title={page.seo.title}
   description={page.seo.description}
   image={page.seo.image ? resolveImage(page.seo.image) : undefined}
   imageAlt={page.seo.imageAlt}
 >
-  <section class="container" aria-labelledby="help-title">
+  <section class="container" aria-labelledby="support-title">
     <div class="intro on-dark stack">
-      <Headline title={page.hero.title} highlight={page.hero.highlight} class="h1" id="help-title" />
+      <Headline title={page.hero.title} highlight={page.hero.highlight} class="h1" id="support-title" />
       <p class="lead">{page.hero.lead}</p>
-      <p><a class="button button--secondary" href={`#${urgentAnchor}`}>{page.hero.urgentLink}</a></p>
     </div>
   </section>
 
-  <section class="section container" aria-labelledby="topics-title">
-    <h2 class="h2" id="topics-title">{page.topics.title}</h2>
-    <ul class="topics">
-      {page.topics.items.map((item) => (
-        <li class="topic">
+  <section class="section container" aria-labelledby="start-title">
+    <h2 class="h2" id="start-title">{page.start.title}</h2>
+    <ul class="starts">
+      {page.start.items.map((item, index) => (
+        <li class:list={['start', `start--${startTones[index % startTones.length]}`]}>
           <h3 class="h3">{item.title}</h3>
           <p>{item.text}</p>
-          <ul class="topic-links">
+          <p class="card-link"><a href={targets[item.target]}>{item.link}<span class="visually-hidden">: {item.title}</span></a></p>
+        </li>
+      ))}
+    </ul>
+    <p class="measure note">{page.start.note}</p>
+  </section>
+
+  <section class="section container" id={otherAnchor[locale]} aria-labelledby="other-title">
+    <div class="stack-16">
+      <h2 class="h2" id="other-title">{page.other.title}</h2>
+      <p class="measure">{page.other.text}</p>
+    </div>
+    <ul class="topics">
+      {page.other.items.map((item) => (
+        <li class="topic">
+          <h3 class="topic-title">{item.title}</h3>
+          <p>{item.text}</p>
+          <ul class="card-link">
             {item.links.map((link) => <li><a href={link.url}>{link.label}</a></li>)}
           </ul>
         </li>
@@ -68,19 +91,11 @@ const tel = (phone: string) => `tel:${phone.replace(/\s+/g, '')}`;
     </div>
   </section>
 
-  <section class="section container" aria-labelledby="tools-title">
-    <div class="tools stack">
-      <h2 class="h2" id="tools-title">{page.tools.title}</h2>
-      <p class="measure">{page.tools.text}</p>
-      <p class="tools-actions">
-        <a class="button button--secondary" href={routes.events[locale]}>{page.tools.eventsButton}</a>
-        <a class="button button--secondary" href={`${routes.home[locale]}#${joinAnchor}`}>{page.tools.joinButton}</a>
-      </p>
-    </div>
+  <div class="container">
     <p class="small checked">
       {page.checked.label}: {page.checked.date}. <a href={`mailto:${settings.contactEmail}`}>{page.checked.text}</a>
     </p>
-  </section>
+  </div>
 </Base>
 
 <style>
@@ -95,12 +110,14 @@ const tel = (phone: string) => `tel:${phone.replace(/\s+/g, '')}`;
     max-width: 760px;
   }
 
+  .starts,
   .topics {
     display: grid;
     gap: var(--space-16);
     margin-block-start: var(--space-32);
   }
 
+  .start,
   .topic {
     display: flex;
     flex-direction: column;
@@ -110,11 +127,33 @@ const tel = (phone: string) => `tel:${phone.replace(/\s+/g, '')}`;
     background: var(--surface);
   }
 
-  .topic-links {
+  .start--lime {
+    background: var(--color-lime);
+  }
+
+  .start--sun {
+    background: var(--color-sun);
+  }
+
+  .start--sage {
+    background: var(--block-sage);
+  }
+
+  .note {
+    margin-block-start: var(--space-24);
+  }
+
+  .topic-title {
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .card-link {
     margin-block-start: auto;
   }
 
-  .topic-links a {
+  .card-link a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
@@ -162,29 +201,27 @@ const tel = (phone: string) => `tel:${phone.replace(/\s+/g, '')}`;
     padding-inline: var(--space-4);
   }
 
-  .tools {
-    padding: var(--block-pad);
-    border-radius: var(--radius-xl);
-    background: var(--area-tint);
-  }
-
-  .tools-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-16);
-  }
-
   .checked {
     margin-block-start: var(--space-32);
   }
 
   @media (min-width: 720px) {
+    .starts,
     .topics {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: var(--space-24);
     }
 
+    .topics {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .contacts {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 900px) {
+    .starts {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }

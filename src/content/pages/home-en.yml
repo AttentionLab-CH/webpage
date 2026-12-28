@@ -2,11 +2,11 @@ seo:
   title: AttentionLab · Digital tools for everyday life with attention challenges
   description: AttentionLab is a Swiss non-profit association. We develop and test digital tools for people with attention challenges, together with families, professionals and researchers.
 hero:
-  title: A new home for everyday life with attention challenges.
-  highlight: attention
-  lead: A Swiss non-profit for families, professionals and researchers.
+  title: Digital tools for everyday life with attention challenges.
+  highlight: Digital
+  lead: We find, test and build them together with families, professionals and researchers. A Swiss non-profit.
   button: Join us
-  helpButton: Find help
+  supportButton: Test tools
   graphicLabel: Graphic made from the parts of the letter a on a grid of squares
 areas:
   title: What we do
@@ -51,8 +51,8 @@ join:
       text: Teachers and school psychologists check with us what works in class.
     - title: Foundations and partners
       text: You help make sure good tools do not end with the project.
-  help:
-    text: Are you looking for help for yourself or your child? We do not give advice ourselves, but we can show you who does.
-    link: Find help
+  other:
+    text: Are you looking for advice, an assessment or therapy? We do not offer that, but others do.
+    link: See who can help
     note: Please do not send us diagnoses or reports.
   button: Write to us
