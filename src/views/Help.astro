@@ -1,0 +1,191 @@
+---
+import Base from '../layouts/Base.astro';
+import Headline from '../components/Headline.astro';
+import { getHelp, resolveImage } from '../lib/content';
+import { joinAnchor, routes, type Locale } from '../lib/i18n';
+import { settings } from '../lib/settings';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const page = await getHelp(locale);
+const urgentAnchor = locale === 'de' ? 'dringend' : 'urgent';
+const tel = (phone: string) => `tel:${phone.replace(/\s+/g, '')}`;
+---
+
+<Base
+  locale={locale}
+  route="help"
+  title={page.seo.title}
+  description={page.seo.description}
+  image={page.seo.image ? resolveImage(page.seo.image) : undefined}
+  imageAlt={page.seo.imageAlt}
+>
+  <section class="container" aria-labelledby="help-title">
+    <div class="intro on-dark stack">
+      <Headline title={page.hero.title} highlight={page.hero.highlight} class="h1" id="help-title" />
+      <p class="lead">{page.hero.lead}</p>
+      <p><a class="button button--secondary" href={`#${urgentAnchor}`}>{page.hero.urgentLink}</a></p>
+    </div>
+  </section>
+
+  <section class="section container" aria-labelledby="topics-title">
+    <h2 class="h2" id="topics-title">{page.topics.title}</h2>
+    <ul class="topics">
+      {page.topics.items.map((item) => (
+        <li class="topic">
+          <h3 class="h3">{item.title}</h3>
+          <p>{item.text}</p>
+          <ul class="topic-links">
+            {item.links.map((link) => <li><a href={link.url}>{link.label}</a></li>)}
+          </ul>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section container" id={urgentAnchor} aria-labelledby="urgent-title">
+    <div class="urgent">
+      <div class="stack-16">
+        <h2 class="h2" id="urgent-title">{page.urgent.title}</h2>
+        <p>{page.urgent.text}</p>
+      </div>
+      <ul class="contacts">
+        {page.urgent.contacts.map((contact) => (
+          <li class="contact">
+            <h3 class="contact-audience">{contact.audience}</h3>
+            <a class="contact-phone" href={tel(contact.phone)}>{contact.phone}</a>
+            <p><a href={contact.url}>{contact.name}</a></p>
+            {contact.note && <p>{contact.note}</p>}
+          </li>
+        ))}
+      </ul>
+      <p class="emergency">
+        {page.urgent.emergency}: <a href={tel(page.urgent.emergencyPhone)}>{page.urgent.emergencyPhone}</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section container" aria-labelledby="tools-title">
+    <div class="tools stack">
+      <h2 class="h2" id="tools-title">{page.tools.title}</h2>
+      <p class="measure">{page.tools.text}</p>
+      <p class="tools-actions">
+        <a class="button button--secondary" href={routes.events[locale]}>{page.tools.eventsButton}</a>
+        <a class="button button--secondary" href={`${routes.home[locale]}#${joinAnchor}`}>{page.tools.joinButton}</a>
+      </p>
+    </div>
+    <p class="small checked">
+      {page.checked.label}: {page.checked.date}. <a href={`mailto:${settings.contactEmail}`}>{page.checked.text}</a>
+    </p>
+  </section>
+</Base>
+
+<style>
+  .intro {
+    margin-block-start: var(--space-8);
+    padding: var(--block-pad);
+    border-radius: var(--radius-xl);
+    background: var(--block-dark);
+  }
+
+  .intro > :global(*) {
+    max-width: 760px;
+  }
+
+  .topics {
+    display: grid;
+    gap: var(--space-16);
+    margin-block-start: var(--space-32);
+  }
+
+  .topic {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    padding: var(--space-32);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+  }
+
+  .topic-links {
+    margin-block-start: auto;
+  }
+
+  .topic-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--heading);
+    font-weight: 600;
+  }
+
+  .urgent {
+    display: grid;
+    gap: var(--space-32);
+    padding: var(--block-pad);
+    border-radius: var(--radius-xl);
+    background: var(--color-sun-tint);
+  }
+
+  .contacts {
+    display: grid;
+    gap: var(--space-24);
+  }
+
+  .contact-audience {
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .contact-phone {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    color: var(--heading);
+    font-size: var(--type-h2-fluid);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .emergency {
+    font-weight: 600;
+  }
+
+  .emergency a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: var(--space-4);
+  }
+
+  .tools {
+    padding: var(--block-pad);
+    border-radius: var(--radius-xl);
+    background: var(--area-tint);
+  }
+
+  .tools-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-16);
+  }
+
+  .checked {
+    margin-block-start: var(--space-32);
+  }
+
+  @media (min-width: 720px) {
+    .topics {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-24);
+    }
+
+    .contacts {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

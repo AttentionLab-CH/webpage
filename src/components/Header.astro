@@ -16,6 +16,7 @@ interface Props {
 const { locale, route, site, languageHref, isSubpage = false } = Astro.props;
 const home = routes.home[locale];
 const about = routes.about[locale];
+const help = routes.help[locale];
 const events = routes.events[locale];
 const current = (key: RouteKey) => (route === key ? (isSubpage ? 'true' : 'page') : undefined);
 ---
@@ -41,6 +42,7 @@ const current = (key: RouteKey) => (route === key ? (isSubpage ? 'true' : 'page'
       <ul class="nav-list">
         <li><a href={about} aria-current={current('about')}>{site.nav.about}</a></li>
         <li><a href={events} aria-current={current('events')}>{site.nav.events}</a></li>
+        <li><a href={help} aria-current={current('help')}>{site.nav.help}</a></li>
         <li><a href={`${home}#${joinAnchor}`}>{site.nav.join}</a></li>
         <li class="nav-lang">
           <LanguageLink locale={locale} href={languageHref} label={site.languageLink.label} />
@@ -177,7 +179,7 @@ const current = (key: RouteKey) => (route === key ? (isSubpage ? 'true' : 'page'
 
   /* Small screens with JavaScript: burger button and full-screen menu.
      Without JavaScript the links stay visible and wrap under the logo. */
-  @media (max-width: 859.98px) {
+  @media (max-width: 919.98px) {
     :global(html.js) .menu-toggle {
       display: grid;
     }
@@ -255,7 +257,7 @@ const current = (key: RouteKey) => (route === key ? (isSubpage ? 'true' : 'page'
     }
   }
 
-  @media (min-width: 860px) {
+  @media (min-width: 920px) {
     .nav-list {
       gap: var(--space-8) var(--space-24);
       margin-inline-start: 0;

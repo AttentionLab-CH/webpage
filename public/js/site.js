@@ -4,7 +4,7 @@
   var root = document.documentElement;
   root.classList.add('js');
 
-  var desktop = window.matchMedia('(min-width: 860px)');
+  var desktop = window.matchMedia('(min-width: 920px)');
 
   function init() {
     var header = document.querySelector('[data-site-header]');

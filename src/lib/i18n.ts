@@ -10,6 +10,7 @@ export const ogLocale: Record<Locale, string> = { de: 'de_CH', en: 'en_GB' };
 export const routes = {
   home: { de: withBase('/'), en: withBase('/en/') },
   about: { de: withBase('/ueber-uns/'), en: withBase('/en/about/') },
+  help: { de: withBase('/hilfe-finden/'), en: withBase('/en/find-help/') },
   events: { de: withBase('/veranstaltungen/'), en: withBase('/en/events/') },
   privacy: { de: withBase('/datenschutz/'), en: withBase('/en/privacy/') },
 } as const;

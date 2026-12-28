@@ -22,6 +22,7 @@ const home = z.object({
   seo,
   hero: headline.extend({
     button: text,
+    helpButton: text,
     graphicLabel: text,
   }),
   areas: z.object({
@@ -48,6 +49,7 @@ const home = z.object({
     title: text,
     text,
     groups: z.array(z.object({ title: text, text })).min(1).max(6),
+    help: z.object({ text, link: text, note: text }),
     button: text,
   }),
 });
@@ -82,6 +84,30 @@ const eventsPage = z.object({
   hero: headline,
   pastTitle: text,
   empty: text,
+});
+
+const help = z.object({
+  seo,
+  hero: headline.extend({ urgentLink: text }),
+  topics: z.object({
+    title: text,
+    items: z
+      .array(z.object({ title: text, text, links: z.array(z.object({ label: text, url: z.url() })).min(1).max(4) }))
+      .min(1)
+      .max(8),
+  }),
+  urgent: z.object({
+    title: text,
+    text,
+    contacts: z
+      .array(z.object({ audience: text, name: text, phone: text, note: optionalText, url: z.url() }))
+      .min(1)
+      .max(6),
+    emergency: text,
+    emergencyPhone: text,
+  }),
+  tools: z.object({ title: text, text, eventsButton: text, joinButton: text }),
+  checked: z.object({ label: text, date: text, text }),
 });
 
 const legal = z.object({
@@ -150,6 +176,11 @@ const aboutPages = defineCollection({
   schema: about,
 });
 
+const helpPages = defineCollection({
+  loader: glob({ pattern: 'help-*.yml', base: './src/content/pages' }),
+  schema: help,
+});
+
 const legalPages = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/legal' }),
   schema: legal,
@@ -160,7 +191,7 @@ const site = defineCollection({
   schema: z.object({
     skipLink: text,
     logoLabel: text,
-    nav: z.object({ label: text, about: text, events: text, join: text, open: text, close: text }),
+    nav: z.object({ label: text, about: text, events: text, help: text, join: text, open: text, close: text }),
     events: z.object({
       dateTba: text,
       tbaLabel: text,
@@ -210,4 +241,4 @@ const team = defineCollection({
   }),
 });
 
-export const collections = { homePages, aboutPages, eventsPages, legalPages, events, site, team };
+export const collections = { homePages, aboutPages, helpPages, eventsPages, legalPages, events, site, team };
